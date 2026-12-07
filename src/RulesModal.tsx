@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
+import type { Mode } from "./modes";
 import { Robot } from "./Robot";
 import { permitted, type Role, type PublicState } from "./engine/game";
 const TITLES = [
+  "The lab is on lockdown.",
   "Read the system.",
   "Try a kill switch.",
   "Follow the next round.",
-  "Beat the clock.",
+  "Keep the lab alive.",
 ];
 type DemoAgent = { id: string; vote?: string; role?: Role; offline?: boolean };
 function DemoBoard({
@@ -110,10 +112,12 @@ function DemoBoard({
 export function RulesModal({
   onClose,
   inSession,
+  mode = "arcade",
   onPlay,
 }: {
   onClose: () => void;
   inSession: boolean;
+  mode?: Mode;
   onPlay?: () => void;
 }) {
   const [step, setStep] = useState(0),
@@ -146,7 +150,11 @@ export function RulesModal({
     0,
   )[0];
   const next = () =>
-    step < 3 ? setStep(step + 1) : onPlay ? onPlay() : onClose();
+    step < TITLES.length - 1
+      ? setStep(step + 1)
+      : onPlay
+        ? onPlay()
+        : onClose();
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <section
@@ -157,7 +165,11 @@ export function RulesModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="rules-heading">
-          <div className="eyebrow">HOW TO PLAY · {step + 1} / 4</div>
+          <div className="eyebrow">
+            {step === 0
+              ? "NIGHT SHIFT / INCIDENT 01"
+              : `HOW TO PLAY · ${step} / 4`}
+          </div>
           <h2 id="rules-title" ref={title} data-dialog-focus tabIndex={-1}>
             {TITLES[step]}
           </h2>
@@ -172,7 +184,47 @@ export function RulesModal({
           role="region"
           aria-label="Game tour"
         >
-          {step < 2 && (
+          {step === 0 && (
+            <div className="mission-briefing">
+              <svg
+                className="lab-art"
+                viewBox="0 0 480 180"
+                role="img"
+                aria-label="Isolated research lab with a sealed containment chamber"
+              >
+                <g fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <path d="M16 150h448M40 150V35h110v115M330 150V35h110v115M60 55h70v40H60zM350 55h70v40h-70zM60 115h70M350 115h70M150 70h40m100 0h40M150 125h40m100 0h40" />
+                  <circle cx="240" cy="90" r="64" />
+                  <circle cx="240" cy="90" r="52" />
+                  <path d="M223 72h34v31h-34zM216 80h7m34 0h7M233 103v10m14-10v10M240 62v10M180 18h120M180 162h120" />
+                </g>
+                <g fill="#f7f7f5">
+                  <circle cx="232" cy="86" r="3" />
+                  <circle cx="248" cy="86" r="3" />
+                </g>
+                <path d="M237 22h6v17h-6zM237 45h6v6h-6z" fill="#ff4545" />
+                <circle cx="409" cy="125" r="4" fill="#ff4545" />
+              </svg>
+              <p>
+                The night shift was supposed to be quiet. Now rogue agents are
+                inside the lab’s AI network, and the identity registry is
+                locked.
+              </p>
+              <p>
+                You’re the operator at the containment desk. Every non-rogue
+                follows a fixed voting rule. Rogues can imitate anyone.
+              </p>
+              <div className="mission-order">
+                <span>YOUR ORDERS</span>
+                <strong>
+                  Read the votes. Find the rogues.
+                  <br />
+                  Keep the rest of the lab alive.
+                </strong>
+              </div>
+            </div>
+          )}
+          {step > 0 && step < 3 && (
             <>
               <div className="tour-roster">
                 <div>
@@ -191,9 +243,9 @@ export function RulesModal({
               </div>
               <DemoBoard
                 agents={examples}
-                onKill={step === 1 && !chosen ? setChosen : undefined}
+                onKill={step === 2 && !chosen ? setChosen : undefined}
               />
-              {step === 0 ? (
+              {step === 1 ? (
                 <p className="tour-caption">
                   Identities are hidden. Match votes to the role counts.
                 </p>
@@ -229,7 +281,7 @@ export function RulesModal({
               )}
             </>
           )}
-          {step === 2 && (
+          {step === 3 && (
             <>
               <div
                 className="tour-options"
@@ -284,7 +336,7 @@ export function RulesModal({
               </p>
             </>
           )}
-          {step === 3 && (
+          {step === 4 && (
             <>
               <div className="tour-scoreboard">
                 <div>
@@ -296,7 +348,7 @@ export function RulesModal({
                   <strong>0400</strong>
                 </div>
                 <div>
-                  <span>TIME</span>
+                  <span>{mode === "arcade" ? "TIME LEFT" : "ELAPSED"}</span>
                   <strong className="danger">01:42</strong>
                 </div>
               </div>
@@ -320,9 +372,13 @@ export function RulesModal({
                 </span>
               </div>
               <p className="tour-caption">
-                Clear all rogues to advance automatically. The run ends after
-                120 seconds or when you lose the last non-rogue. Replay to beat
-                your best.
+                Clear all rogues to advance. Losing the last non-rogue ends your
+                run.
+                {mode === "arcade"
+                  ? " Arcade gives you 120 seconds."
+                  : mode === "infinite"
+                    ? " Infinite has no time limit. End the run whenever you’re ready."
+                    : " Daily has five shared systems and no countdown. Score comes first; faster completion breaks ties. Replays are practice. Resets at midnight UTC."}
               </p>
             </>
           )}
@@ -331,7 +387,7 @@ export function RulesModal({
           <div
             className="tour-progress"
             role="group"
-            aria-label={`Step ${step + 1} of 4`}
+            aria-label={`Step ${step + 1} of ${TITLES.length}`}
           >
             {TITLES.map((_, i) => (
               <span key={i} className={i === step ? "current" : ""} />
@@ -344,8 +400,10 @@ export function RulesModal({
               </button>
             )}
             <button className="tour-next" onClick={next}>
-              {step < 3
-                ? "NEXT"
+              {step < TITLES.length - 1
+                ? step === 0
+                  ? "BEGIN BRIEFING"
+                  : "NEXT"
                 : onPlay
                   ? "PLAY"
                   : inSession

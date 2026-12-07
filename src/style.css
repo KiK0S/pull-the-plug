@@ -1651,3 +1651,87 @@ footer .public-key:hover {
 #rules-title:focus {
   outline: none;
 }
+
+.mode-toggle {
+  display: flex;
+  padding: 3px;
+  border: 1px solid #444;
+  border-radius: 4px;
+}
+.mode-toggle button {
+  border: 0;
+  border-radius: 2px;
+  padding: 10px 12px;
+  min-height: 36px;
+  background: transparent;
+  color: #aaa;
+  font:
+    11px ui-monospace,
+    monospace;
+}
+.mode-toggle button[aria-pressed="true"] {
+  background: #f7f7f5;
+  color: #0b0b0b;
+}
+.mode-toggle button:disabled {
+  cursor: default;
+}
+.mission-briefing p {
+  color: #bbb;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.lab-art {
+  width: 100%;
+  height: auto;
+  color: #777;
+  display: block;
+}
+.mission-order {
+  border-left: 2px solid var(--red);
+  padding: 4px 0 4px 18px;
+  margin: 24px 0 8px;
+}
+.mission-order span {
+  display: block;
+  color: var(--red);
+  font:
+    10px ui-monospace,
+    monospace;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.mission-order strong {
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.end-run {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 650px) {
+  header {
+    height: auto;
+    min-height: 110px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0;
+  }
+  .header-actions {
+    display: contents;
+  }
+  .mode-toggle {
+    order: 3;
+    margin-left: auto;
+  }
+  .mode-toggle button {
+    padding: 8px 14px;
+  }
+  .mission-briefing p {
+    font-size: 13px;
+  }
+  .mission-order strong {
+    font-size: 17px;
+  }
+}

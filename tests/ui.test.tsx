@@ -22,7 +22,7 @@ const start = () => {
 };
 const kill = (id: string) => click(`[aria-label="Disconnect agent ${id}"]`);
 function unlock() {
-  click("footer button");
+  click(".public-key");
   const p = container.querySelector<HTMLInputElement>('[name="p"]')!,
     q = container.querySelector<HTMLInputElement>('[name="q"]')!;
   p.value = "157";
@@ -102,7 +102,7 @@ describe("session and interface", () => {
     start();
     advance(119000);
     expect(container.textContent).toContain("00:01");
-    click("footer button");
+    click(".public-key");
     advance(1000);
     expect(container.querySelector(".console")).toBeNull();
     expect(container.querySelector(".results")).not.toBeNull();
@@ -147,7 +147,7 @@ describe("session and interface", () => {
   });
   it("rejects invalid overrides without revealing roles and closes with Escape", () => {
     start();
-    click("footer button");
+    click(".public-key");
     container.querySelector<HTMLInputElement>('[name="p"]')!.value = "1";
     container.querySelector<HTMLInputElement>('[name="q"]')!.value = "67667";
     act(() =>
@@ -169,6 +169,8 @@ describe("session and interface", () => {
 describe("game tour", () => {
   it("opens on every site visit, even for returning players", () => {
     expect(container.querySelector(".rules-modal")).not.toBeNull();
+    expect(container.textContent).toContain("The lab is on lockdown.");
+    click(".tour-next");
     expect(container.querySelectorAll(".tour-agent")).toHaveLength(3);
     expect(container.querySelector(".rules-library")).toBeNull();
     closeTour();
@@ -193,6 +195,7 @@ describe("game tour", () => {
   });
   it("offers an interactive deduction without changing the real session", () => {
     click(".tour-next");
+    click(".tour-next");
     click('[aria-label="Example: disconnect X"]');
     expect(container.querySelector(".tour-caption")?.textContent).toContain(
       "ROGUE · +100",
@@ -205,6 +208,7 @@ describe("game tour", () => {
   });
   it("explains an incorrect demo choice and lets the player retry", () => {
     click(".tour-next");
+    click(".tour-next");
     click('[aria-label="Example: disconnect Y"]');
     expect(container.textContent).toContain("NON-ROGUE · −150");
     click(".tour-retry");
@@ -213,6 +217,7 @@ describe("game tour", () => {
     expect(container.textContent).toContain("ROGUE · +100");
   });
   it("demonstrates neighbor updates while keeping the previous vote", () => {
+    click(".tour-next");
     click(".tour-next");
     click(".tour-next");
     expect(container.querySelector(".tour-history tbody")?.textContent).toBe(
@@ -234,7 +239,8 @@ describe("game tour", () => {
     click(".tour-next");
     click(".tour-next");
     click(".tour-next");
-    expect(container.textContent).toContain("Beat the clock.");
+    click(".tour-next");
+    expect(container.textContent).toContain("Keep the lab alive.");
     click(".tour-next");
     expect(container.querySelector(".rules-modal")).toBeNull();
     expect(container.querySelector(".game")).not.toBeNull();
@@ -263,5 +269,68 @@ describe("game tour", () => {
     expect(container.querySelector(".roster")?.textContent).not.toContain(
       "rogue identity",
     );
+  });
+});
+
+describe("session modes", () => {
+  const choose = (index: number) => {
+    closeTour();
+    click(`.mode-toggle button:nth-child(${index})`);
+  };
+  it("keeps infinite running beyond two minutes and stores a separate best", () => {
+    choose(2);
+    start();
+    kill("C");
+    advance(180000);
+    expect(container.querySelector(".game")).not.toBeNull();
+    expect(container.querySelector(".clock strong")?.textContent).toBe("03:00");
+    click(".end-run");
+    expect(localStorage.getItem("best-infinite-normal")).toBe("400");
+    expect(localStorage.getItem("best-normal")).toBeNull();
+  });
+  it("locks mode changes during a run", () => {
+    start();
+    click(".mode-toggle button:nth-child(2)");
+    expect(
+      container.querySelector('.mode-toggle button[aria-pressed="true"]')
+        ?.textContent,
+    ).toBe("ARCADE");
+  });
+  it("replays the same daily board as practice without a countdown", () => {
+    choose(3);
+    start();
+    const votes = container.querySelector(".network")?.textContent;
+    advance(180000);
+    expect(container.querySelector(".game")).not.toBeNull();
+    click(".end-run");
+    start();
+    expect(container.textContent).toContain("PRACTICE");
+    expect(container.querySelector(".network")?.textContent).toBe(votes);
+    expect(container.querySelector(".clock strong")?.textContent).toBe("00:00");
+  });
+  it("ends Daily after five systems and separates exploited results", () => {
+    choose(3);
+    start();
+    unlock();
+    for (let level = 0; level < 5; level++) {
+      while (container.querySelector(".agent.rogue:not(.offline) .kill")) {
+        click(".agent.rogue:not(.offline) .kill");
+        if (container.querySelector(".results")) break;
+        if (
+          container
+            .querySelector(".event")
+            ?.textContent?.includes("CONTAINMENT")
+        )
+          break;
+        advance(260);
+      }
+      if (level < 4) advance(750);
+    }
+    expect(container.querySelector(".results")).not.toBeNull();
+    expect(container.textContent).toContain("FIRST ATTEMPT · COMPLETE");
+    expect(container.textContent).toContain("EXPLOITED RUN");
+    const date = new Date().toISOString().slice(0, 10);
+    expect(localStorage.getItem(`best-daily-${date}-root`)).not.toBeNull();
+    expect(localStorage.getItem(`best-daily-${date}-normal`)).toBeNull();
   });
 });

@@ -63,3 +63,10 @@ The GitHub Actions workflow runs tests, simulations, and a production build on p
 Start with timed playtests: measure first-move time, first-level completion, casualties, and the level reached before timeout. Aim for comprehension within ten seconds and tutorial completion within ten more. Watch whether players understand the direction examples and consult history. Adjust bucket filters and role introduction before adding agents. Compare perfect-containment rates across seeds, retire confusing puzzles, regenerate the catalog, and rerun tests and simulations.
 
 Persisted local data consists of recent puzzle IDs, achievements, and personal bests. After exhausting a difficulty bucket, the session draws unseen hard puzzles before reusing a bucket. There are 12 canonical introductory puzzles; later buckets contain 50 each by default. There is no shared leaderboard or competitive score verification.
+
+
+### Session modes
+
+Use the header selector before starting a run. Arcade lasts 120 seconds; Infinite has no deadline. End Run saves an untimed session and allows switching modes. Both end if a system loses its last non-rogue.
+
+Daily selects five scenarios, one from each difficulty bucket 1–5, using the UTC date and sorted catalog IDs. Every player on the same catalog version receives the same boards, independently of local play history. The date is fixed when the run starts. Only the first attempt on that browser counts; subsequent attempts are practice. Completed first attempts rank by score, then elapsed seconds, with normal and exploited records separated. There is no shared leaderboard; clearing browser storage resets local attempt tracking. Catalog changes may change Daily puzzles, so keep the catalog stable during a daily challenge.

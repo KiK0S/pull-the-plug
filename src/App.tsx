@@ -13,6 +13,15 @@ import {
   type PublicState,
 } from "./engine/game";
 import "./style.css";
+import {
+  MODES,
+  DAILY_LENGTH,
+  utcDay,
+  dailyPuzzles,
+  bestKey,
+  formatTime,
+  type Mode,
+} from "./modes";
 import catalog from "./puzzles/catalog.json";
 import { Robot } from "./Robot";
 import { RulesModal } from "./RulesModal";
@@ -42,6 +51,9 @@ const emptyStats = () => ({
   highest: 1,
 });
 export function App() {
+  const [mode, setMode] = useState<Mode>("arcade"),
+    [dailyDate, setDailyDate] = useState(utcDay),
+    [practice, setPractice] = useState(false);
   const [screen, setScreen] = useState<"landing" | "game" | "results">(
       "landing",
     ),
@@ -94,6 +106,9 @@ export function App() {
     return () => observer.disconnect();
   }, [screen, state.order.length]);
   const sessionRandom = useRef(random(0));
+  const started = useRef(0),
+    ended = useRef(false),
+    dailyRun = useRef<Scenario[]>([]);
   const deadline = useRef(0),
     gate = useRef(false),
     used = useRef<string[]>([]),
@@ -102,14 +117,28 @@ export function App() {
     statsRef = useRef(stats);
   statsRef.current = stats;
   function finish() {
+    if (ended.current) return;
+    ended.current = true;
+    const elapsed = Math.floor((Date.now() - started.current) / 1000);
+    if (mode !== "arcade") setSeconds(elapsed);
     gate.current = true;
     if (timer.current) clearTimeout(timer.current);
     setConsole(false);
     setRulesOpen(false);
     setScreen("results");
     const s = statsRef.current,
-      key = runGod.current ? "best-root" : "best-normal";
-    save(key, Math.max(s.score, read(key, 0)));
+      key = bestKey(mode, runGod.current, dailyDate);
+    if (mode === "daily") {
+      if (!practice && s.levels === DAILY_LENGTH) {
+        const previous = read(key, null);
+        if (
+          !previous ||
+          s.score > previous.score ||
+          (s.score === previous.score && elapsed < previous.seconds)
+        )
+          save(key, { score: s.score, seconds: elapsed });
+      }
+    } else save(key, Math.max(s.score, read(key, 0)));
     const achievements = read("achievements", []);
     if (s.levels) achievements.push("FIRST CONTAINMENT");
     if (s.levels && !s.lost) achievements.push("ZERO CASUALTIES");
@@ -119,12 +148,15 @@ export function App() {
   useEffect(() => {
     if (screen !== "game") return;
     const interval = setInterval(() => {
-      const t = Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000));
+      const t =
+        mode === "arcade"
+          ? Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000))
+          : Math.floor((Date.now() - started.current) / 1000);
       setSeconds(t);
-      if (!t) finish();
+      if (mode === "arcade" && !t) finish();
     }, 100);
     return () => clearInterval(interval);
-  }, [screen]);
+  }, [screen, mode, dailyDate, practice]);
   useEffect(
     () => () => {
       if (timer.current) clearTimeout(timer.current);
@@ -132,6 +164,7 @@ export function App() {
     [],
   );
   function select(level: number) {
+    if (mode === "daily") return dailyRun.current[level - 1];
     if (import.meta.env.DEV && level === 1) {
       const requested = new URLSearchParams(location.search).get("scenario");
       const debugScenario = (catalog as Scenario[]).find(
@@ -173,18 +206,28 @@ export function App() {
   function start() {
     if (timer.current) clearTimeout(timer.current);
     used.current = [];
+    ended.current = false;
+    const day = utcDay();
+    setDailyDate(day);
+    const attempted = read("daily-attempts", []);
+    setPractice(mode === "daily" && attempted.includes(day));
+    if (mode === "daily") {
+      dailyRun.current = dailyPuzzles(catalog as Scenario[], day);
+      save("daily-attempts", [...new Set([...attempted, day])].slice(-60));
+    }
     sessionRandom.current = random(Date.now());
     runGod.current = false;
     setGod(false);
     setStats(emptyStats());
     statsRef.current = emptyStats();
-    setSeconds(120);
+    setSeconds(mode === "arcade" ? 120 : 0);
     setNotice("");
     setAuthMessage("");
     setCopied(false);
     setRulesOpen(false);
     setConsole(false);
-    deadline.current = Date.now() + 120000;
+    started.current = Date.now();
+    deadline.current = mode === "arcade" ? started.current + 120000 : Infinity;
     load(select(1));
     setScreen("game");
   }
@@ -227,6 +270,10 @@ export function App() {
           : `AGENT ${id} · LEGITIMATE AGENT LOST`,
     );
     if (result.outcome === "lost") {
+      finish();
+      return;
+    }
+    if (won && mode === "daily" && next.levels === DAILY_LENGTH) {
       finish();
       return;
     }
@@ -308,6 +355,24 @@ export function App() {
           <span className="brand-icon">⏻</span> KILL SWITCH
         </a>
         <div className="header-actions">
+          <div className="mode-toggle" role="group" aria-label="Game mode">
+            {MODES.map((value) => (
+              <button
+                key={value}
+                aria-pressed={mode === value}
+                disabled={screen === "game"}
+                title={
+                  screen === "game" ? "End this run to change mode" : undefined
+                }
+                onClick={() => {
+                  setMode(value);
+                  setScreen("landing");
+                }}
+              >
+                {value.toUpperCase()}
+              </button>
+            ))}
+          </div>
           <button className="rules-trigger" onClick={() => setRulesOpen(true)}>
             RULES <span aria-hidden="true">?</span>
           </button>
@@ -337,7 +402,13 @@ export function App() {
             START CONTAINMENT <span>⏻</span>
           </button>
           <div className="landing-foot">
-            <span>120 SECONDS</span>
+            <span>
+              {mode === "arcade"
+                ? "120 SECONDS · EVERY SYSTEM COUNTS"
+                : mode === "infinite"
+                  ? "NO TIME LIMIT · KEEP THE LAB ALIVE"
+                  : `${utcDay()} UTC · FIVE SHARED SYSTEMS${read("daily-attempts", []).includes(utcDay()) ? " · PRACTICE" : ""}`}
+            </span>
           </div>
         </main>
       ) : screen === "game" ? (
@@ -345,7 +416,10 @@ export function App() {
           <section className="hud">
             <div>
               <div className="eyebrow">
-                LIVE SESSION / LEVEL {String(stats.levels + 1).padStart(2, "0")}
+                {mode.toUpperCase()} /{" "}
+                {mode === "daily"
+                  ? `SYSTEM ${stats.levels + 1} / 5${practice ? " · PRACTICE" : ""}`
+                  : `LEVEL ${String(stats.levels + 1).padStart(2, "0")}`}
               </div>
               <h1>Find the exception.</h1>
             </div>
@@ -354,18 +428,16 @@ export function App() {
               <strong>{String(stats.score).padStart(4, "0")}</strong>
             </div>
             <div
-              className={"hud-number clock " + (seconds <= 20 ? "danger" : "")}
+              className={
+                "hud-number clock " +
+                (mode === "arcade" && seconds <= 20 ? "danger" : "")
+              }
             >
-              <label>TIME REMAINING</label>
-              <strong>
-                {Math.floor(seconds / 60)
-                  .toString()
-                  .padStart(2, "0")}
-                :{(seconds % 60).toString().padStart(2, "0")}
-              </strong>
+              <label>{mode === "arcade" ? "TIME REMAINING" : "ELAPSED"}</label>
+              <strong>{formatTime(seconds)}</strong>
             </div>
           </section>
-          <div className="timer-track">
+          <div className="timer-track" hidden={mode !== "arcade"}>
             <div style={{ width: `${seconds / 1.2}%` }} />
           </div>
           <div className="workspace">
@@ -560,7 +632,9 @@ export function App() {
       ) : (
         <main className="results">
           <div className="eyebrow">
-            SESSION TERMINATED / {god ? "EXPLOITED RUN" : "STANDARD RUN"}
+            {mode.toUpperCase()} / {god ? "EXPLOITED RUN" : "STANDARD RUN"}
+            {mode === "daily" &&
+              ` · ${dailyDate} · ${practice ? "PRACTICE" : "FIRST ATTEMPT"} · ${stats.levels === DAILY_LENGTH ? "COMPLETE" : "INCOMPLETE"}`}
           </div>
           <h1>
             SYSTEM
@@ -579,6 +653,7 @@ export function App() {
               ["PERFECT CONTAINMENTS", stats.perfect],
               ["BEST STREAK", stats.bestStreak],
               ["HIGHEST DIFFICULTY", stats.highest],
+              ...(mode !== "arcade" ? [["ELAPSED", formatTime(seconds)]] : []),
             ].map(([label, value]) => (
               <div key={label}>
                 <span>{label}</span>
@@ -604,7 +679,7 @@ export function App() {
               onClick={async () => {
                 try {
                   await navigator.clipboard.writeText(
-                    `🤖 KILL SWITCH${god ? " · EXPLOITED RUN" : ""}\n${stats.levels} systems secured\n${stats.rogues} rogues neutralized\n${stats.lost} legitimate agents lost\nScore: ${stats.score}`,
+                    `🤖 KILL SWITCH · ${mode.toUpperCase()}${mode === "daily" ? ` · ${dailyDate}${practice ? " · PRACTICE" : ""} · ${stats.levels}/5 · ${formatTime(seconds)}` : ""}${god ? " · EXPLOITED RUN" : ""}\n${stats.levels} systems secured\n${stats.rogues} rogues neutralized\n${stats.lost} legitimate agents lost\nScore: ${stats.score}`,
                   );
                   setCopied(true);
                 } catch {
@@ -616,16 +691,26 @@ export function App() {
             </button>
           </div>
           <div className="personal-best">
-            {god ? "EXPLOITED" : "NORMAL"} PERSONAL BEST ·{" "}
-            {Math.max(
-              stats.score,
-              read(god ? "best-root" : "best-normal", 0),
-            ).toLocaleString()}
+            {god ? "EXPLOITED" : "NORMAL"} {mode.toUpperCase()} BEST ·{" "}
+            {mode === "daily"
+              ? (() => {
+                  const best = read(bestKey(mode, god, dailyDate), null);
+                  return best
+                    ? `${best.score.toLocaleString()} · ${formatTime(best.seconds)}`
+                    : "NO COMPLETED FIRST ATTEMPT";
+                })()
+              : read(bestKey(mode, god, dailyDate), 0).toLocaleString()}
           </div>
         </main>
       )}
       <footer>
-        <span>KILL SWITCH</span>
+        {screen === "game" ? (
+          <button className="end-run" onClick={finish}>
+            END RUN
+          </button>
+        ) : (
+          <span>KILL SWITCH</span>
+        )}
         {screen === "game" ? (
           <button
             className="public-key"
@@ -643,6 +728,7 @@ export function App() {
         <RulesModal
           onClose={() => setRulesOpen(false)}
           inSession={screen === "game"}
+          mode={mode}
           onPlay={screen === "landing" ? start : undefined}
         />
       )}
