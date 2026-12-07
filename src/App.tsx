@@ -106,6 +106,7 @@ export function App() {
     return () => observer.disconnect();
   }, [screen, state.order.length]);
   const sessionRandom = useRef(random(0));
+  const elapsedAtFinish = useRef(0);
   const started = useRef(0),
     ended = useRef(false),
     dailyRun = useRef<Scenario[]>([]);
@@ -120,6 +121,8 @@ export function App() {
     if (ended.current) return;
     ended.current = true;
     const elapsed = Math.floor((Date.now() - started.current) / 1000);
+    elapsedAtFinish.current =
+      mode === "arcade" ? Math.min(120, elapsed) : elapsed;
     if (mode !== "arcade") setSeconds(elapsed);
     gate.current = true;
     if (timer.current) clearTimeout(timer.current);
@@ -679,7 +682,25 @@ export function App() {
               onClick={async () => {
                 try {
                   await navigator.clipboard.writeText(
-                    `🤖 KILL SWITCH · ${mode.toUpperCase()}${mode === "daily" ? ` · ${dailyDate}${practice ? " · PRACTICE" : ""} · ${stats.levels}/5 · ${formatTime(seconds)}` : ""}${god ? " · EXPLOITED RUN" : ""}\n${stats.levels} systems secured\n${stats.rogues} rogues neutralized\n${stats.lost} legitimate agents lost\nScore: ${stats.score}`,
+                    [
+                      `🤖 KILL SWITCH — ${mode.toUpperCase()}`,
+                      ...(mode === "daily"
+                        ? [
+                            `📅 ${new Date(`${dailyDate}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}`,
+                          ]
+                        : []),
+                      ...(practice ? ["🔁 PRACTICE"] : []),
+                      ...(god ? ["🔓 EXPLOITED RUN"] : []),
+                      "",
+                      `🟢 ${stats.levels}${mode === "daily" ? `/${DAILY_LENGTH}` : ""} systems secured`,
+                      `🎯 ${stats.perfect} perfect deductions`,
+                      `💀 ${stats.lost} diligent agents lost`,
+                      "",
+                      `⚡ ${stats.score.toLocaleString("en-US")} pts · ⏱ ${formatTime(elapsedAtFinish.current)}`,
+                      "",
+                      "Everyone has a rule. Except the rogues.",
+                      "https://kik0s.github.io/kill-switch/",
+                    ].join("\n"),
                   );
                   setCopied(true);
                 } catch {
