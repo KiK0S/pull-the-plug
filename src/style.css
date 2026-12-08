@@ -455,17 +455,6 @@ footer button:hover {
   border-color: #65e6a366;
   color: var(--green);
 }
-.event {
-  min-height: 40px;
-  padding: 12px;
-  text-align: center;
-  font-size: 11px;
-  line-height: 1.5;
-  color: #bbb;
-  background: #141414;
-  border: 1px solid #242424;
-  border-radius: 3px;
-}
 .success {
   color: var(--green) !important;
 }
@@ -482,30 +471,70 @@ footer button:hover {
   font-size: 12px;
   color: #888;
 }
-.history-scroll {
+.history-gallery {
   flex: 1;
+  display: flex;
+  gap: 12px;
   overflow-x: auto;
+  padding-bottom: 6px;
 }
-.history table {
-  border-collapse: collapse;
-  font-size: 11px;
-  text-align: left;
-  width: 100%;
-}
-.history th,
-.history td {
-  padding: 7px 15px;
-  border-bottom: 1px solid #202020;
-  white-space: nowrap;
-}
-.history thead th {
-  color: #888;
+.round-thumb {
+  flex: none;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  color: #ddd;
   font-size: 9px;
-  font-weight: 400;
+  letter-spacing: 1px;
 }
-.history td:last-child {
-  color: #888;
-  font-size: 9px;
+.round-thumb:hover,
+.round-thumb:focus-visible {
+  border-color: #777;
+}
+.round-thumb .round-map {
+  width: 140px;
+  height: 140px;
+}
+.round-map .vote-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+.map-node circle {
+  fill: #0b0b0b;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.map-node text {
+  fill: currentColor;
+  text-anchor: middle;
+  font-family: inherit;
+}
+.map-node.gone {
+  opacity: 0.3;
+}
+.map-node.rogue {
+  color: var(--red);
+}
+.round-preview .round-map {
+  width: min(360px, 100%);
+  height: auto;
+  display: block;
+  margin: 16px auto;
+}
+.vote-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: #bbb;
 }
 .results {
   max-width: 650px;
@@ -837,9 +866,6 @@ footer button:hover {
   .section-label {
     font-size: 9px;
   }
-  .event {
-    font-size: 10px;
-  }
   .history {
     gap: 10px;
     padding: 20px 0;
@@ -938,9 +964,6 @@ footer button:hover {
 }
 .offline {
   animation: shutdown 0.25s ease-out;
-}
-.event.success {
-  animation: contained 0.75s ease-out;
 }
 @keyframes shutdown {
   from {
@@ -1338,9 +1361,6 @@ footer .public-key:hover {
 .role-row:first-child {
   border-top: 0;
 }
-.event:empty {
-  visibility: hidden;
-}
 .tour-modal {
   max-width: 620px;
 }
@@ -1733,5 +1753,135 @@ footer .public-key:hover {
   }
   .mission-order strong {
     font-size: 17px;
+  }
+}
+
+.target-word,
+.target-role strong,
+.landing-objective strong {
+  color: var(--red);
+}
+.entry-legend {
+  position: relative;
+  max-width: 620px;
+  margin: 24px 0;
+  padding: 18px;
+  background: #141414;
+  border: 1px solid #333;
+  border-radius: 6px;
+}
+.entry-legend summary {
+  cursor: pointer;
+  font-size: 12px;
+}
+.entry-legend .role-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+}
+.entry-legend .role-row strong {
+  font-size: 12px;
+}
+.entry-legend .role-row p {
+  font-size: 12px;
+  margin: 6px 0;
+}
+.practice-briefing {
+  padding: 16px 20px;
+  margin: 16px 0;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #181818;
+}
+.practice-briefing p {
+  margin: 6px 0 0;
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.practice-next {
+  margin: 12px 0;
+}
+@media (max-width: 650px) {
+  .hud {
+    flex-wrap: wrap;
+  }
+  .hud > div:first-child {
+    width: 100%;
+  }
+  .hud h1 {
+    max-width: none;
+  }
+  .entry-legend .role-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.role-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+.role-icons .robot {
+  width: 26px;
+  height: 21px;
+}
+.target-role .role-icons {
+  color: var(--red);
+}
+.role-icons .gone {
+  opacity: 0.25;
+}
+.kill-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(420px, calc(100vw - 32px));
+  padding: 14px 18px;
+  background: #181818;
+  border: 1px solid #555;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px #000a;
+  animation: toast-in 0.2s ease-out;
+}
+.kill-toast .robot {
+  flex: none;
+  width: 52px;
+  height: 42px;
+}
+.kill-toast span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #999;
+}
+.kill-toast strong {
+  font-size: 18px;
+}
+.kill-toast p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #bbb;
+}
+.kill-toast.rogue {
+  border-color: var(--red);
+  color: var(--red);
+}
+.kill-toast.innocent {
+  color: #8a8a8a;
+}
+.kill-toast.innocent .robot {
+  opacity: 0.5;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
   }
 }

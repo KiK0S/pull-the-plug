@@ -36,7 +36,7 @@ The inspector is development-only terminal tooling. It prints candidate worlds, 
 
 ## Rules
 
-A short interactive tour opens on every site visit. Finish it to play, close it to skip, or reopen it through Rules. Its practice actions never change the real session.
+The role legend is visible on entry; the interactive tour is available through Rules. Arcade begins with three untimed practice boards: NARCISSUS + ROGUE, two HUNTERs + ROGUE, then RIGHTY + NARCISSUS + ROGUE. Mistakes can be retried. After the third board, Start 120-second run begins scored play at zero points. Practice does not award achievements or personal bests.
 
 Agents sit in fixed clockwise identifier order. Directions are from each agent’s point of view, facing the center: LEFTY votes clockwise; RIGHTY votes counterclockwise. Offline agents are skipped. Every connected agent votes simultaneously; self-votes are legal. Roles remain fixed for a level.
 
@@ -67,6 +67,6 @@ Persisted local data consists of recent puzzle IDs, achievements, and personal b
 
 ### Session modes
 
-Use the header selector before starting a run. Arcade lasts 120 seconds; Infinite has no deadline. End Run saves an untimed session and allows switching modes. Both end if a system loses its last non-rogue.
+Use the header selector before starting a run. Arcade lasts 120 seconds after untimed practice; Infinite has no deadline. End Run saves an untimed session and allows switching modes. Both end if a system loses its last non-rogue.
 
 Daily selects five scenarios, one from each difficulty bucket 1–5, using the UTC date and sorted catalog IDs. Every player on the same catalog version receives the same boards, independently of local play history. The date is fixed when the run starts. Only the first attempt on that browser counts; subsequent attempts are practice. Completed first attempts rank by score, then elapsed seconds, with normal and exploited records separated. There is no shared leaderboard; clearing browser storage resets local attempt tracking. Catalog changes may change Daily puzzles, so keep the catalog stable during a daily challenge.
