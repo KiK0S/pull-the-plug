@@ -1849,3 +1849,21 @@ footer .public-key:hover {
 .entry-legend .role-row:last-child {
   color: var(--red);
 }
+.legend-modal {
+  max-width: 680px;
+}
+.legend-modal .entry-legend {
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.legend-trigger {
+  display: block;
+  margin: 20px 0;
+}
+@media (min-width: 651px) {
+  .legend-modal .role-row:nth-child(2) {
+    border-top: 0;
+  }
+}

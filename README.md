@@ -1,6 +1,6 @@
 🤖
 
-# KILL SWITCH
+# PULL THE PLUG
 
 Everyone has a rule. Except the glitches. A browser arcade deduction game: infer hidden roles from votes and contain as many systems as possible in 120 seconds.
 

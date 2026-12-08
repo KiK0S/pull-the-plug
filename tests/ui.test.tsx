@@ -13,6 +13,8 @@ const click = (selector: string) =>
   });
 const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 const closeTour = () => {
+  if (container.querySelector(".legend-modal"))
+    click('[aria-label="Close legend"]');
   if (container.querySelector(".rules-modal"))
     click('[aria-label="Close rules"]');
 };
@@ -220,11 +222,19 @@ describe("session and interface", () => {
 
 describe("game tour", () => {
   const openTour = (steps = 0) => {
+    closeTour();
     click(".rules-trigger");
     for (let i = 0; i < steps; i++) click(".tour-next");
   };
-  it("opens from Rules instead of on page load", () => {
+  it("shows the role legend on page load and the tour only from Rules", () => {
+    expect(container.querySelector(".legend-modal")).not.toBeNull();
+    expect(container.querySelectorAll(".legend-modal .robot")).toHaveLength(8);
+    click('[aria-label="Close legend"]');
     expect(container.querySelector(".rules-modal")).toBeNull();
+    click(".legend-trigger");
+    click(".legend-modal .secondary");
+    expect(container.querySelector(".legend-modal")).toBeNull();
+    click('[aria-label="Close rules"]');
     openTour();
     expect(container.textContent).toContain("The lab is on lockdown.");
     click(".tour-next");
@@ -232,6 +242,7 @@ describe("game tour", () => {
     expect(container.querySelector(".rules-library")).toBeNull();
   });
   it("reopens from Rules and restores keyboard focus on Escape", () => {
+    closeTour();
     const trigger =
       container.querySelector<HTMLButtonElement>(".rules-trigger")!;
     trigger.focus();

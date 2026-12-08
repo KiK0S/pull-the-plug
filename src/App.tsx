@@ -94,6 +94,7 @@ export function App() {
     [god, setGod] = useState(false),
     [consoleOpen, setConsole] = useState(false),
     [rulesOpen, setRulesOpen] = useState(false),
+    [legendOpen, setLegendOpen] = useState(true),
     [locked, setLocked] = useState(false),
     [hover, setHover] = useState<string | null>(null),
     [authMessage, setAuthMessage] = useState(""),
@@ -289,6 +290,7 @@ export function App() {
     setAuthMessage("");
     setCopied(false);
     setRulesOpen(false);
+    setLegendOpen(false);
     setConsole(false);
     started.current = Date.now();
     deadline.current = Infinity;
@@ -389,7 +391,7 @@ export function App() {
     );
   }
   useEffect(() => {
-    if (!consoleOpen && !rulesOpen && preview === null) return;
+    if (!consoleOpen && !rulesOpen && !legendOpen && preview === null) return;
     const previous = document.activeElement as HTMLElement;
     const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
     (
@@ -403,6 +405,7 @@ export function App() {
       if (e.key === "Escape") {
         setConsole(false);
         setRulesOpen(false);
+        setLegendOpen(false);
         setPreview(null);
       }
       if (e.key === "Tab") {
@@ -428,7 +431,7 @@ export function App() {
       document.body.style.overflow = previousOverflow;
       previous?.focus();
     };
-  }, [consoleOpen, rulesOpen, preview === null]);
+  }, [consoleOpen, rulesOpen, legendOpen, preview === null]);
   const alive = state.order.filter((id) => !state.revealed[id]),
     round = state.rounds.at(-1)!,
     remaining = state.roster
@@ -446,7 +449,7 @@ export function App() {
     <div className="app">
       <header>
         <a className="brand" href="#" onClick={(e) => e.preventDefault()}>
-          <span className="brand-icon">⏻</span> KILL SWITCH
+          <span className="brand-icon">⏻</span> PULL THE PLUG
         </a>
         <div className="header-actions">
           <div className="mode-toggle" role="group" aria-label="Game mode">
@@ -482,9 +485,9 @@ export function App() {
             <i />
           </div>
           <h1>
-            KILL
+            PULL THE
             <br />
-            <span>SWITCH</span>
+            <span>PLUG</span>
           </h1>
           <h2>
             Everyone has a rule.
@@ -499,21 +502,12 @@ export function App() {
           <button className="start" onClick={start}>
             START CONTAINMENT <span>⏻</span>
           </button>
-          <details className="entry-legend" open>
-            <summary>ROLE LEGEND</summary>
-            <div className="role-list">
-              {ROLES.map((role) => (
-                <div className="role-row" key={role}>
-                  <Robot role={role} />
-                  <strong>
-                    {role}
-                    {role === "GLITCH" ? " · YOUR TARGET" : ""}
-                  </strong>
-                  <p>{RULES[role]}</p>
-                </div>
-              ))}
-            </div>
-          </details>
+          <button
+            className="secondary legend-trigger"
+            onClick={() => setLegendOpen(true)}
+          >
+            ROLE LEGEND
+          </button>
           <div className="landing-foot">
             <span>
               {mode === "arcade"
@@ -825,7 +819,7 @@ export function App() {
                 try {
                   await navigator.clipboard.writeText(
                     [
-                      `🤖 KILL SWITCH — ${mode.toUpperCase()}`,
+                      `🤖 PULL THE PLUG — ${mode.toUpperCase()}`,
                       ...(mode === "daily"
                         ? [
                             `📅 ${new Date(`${dailyDate}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}`,
@@ -872,7 +866,7 @@ export function App() {
             END RUN
           </button>
         ) : (
-          <span>KILL SWITCH</span>
+          <span>PULL THE PLUG</span>
         )}
         {screen === "game" ? (
           <button
@@ -949,6 +943,63 @@ export function App() {
                 onClick={() => setPreview(preview + 1)}
               >
                 NEXT →
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+      {legendOpen && (
+        <div className="modal-backdrop" onClick={() => setLegendOpen(false)}>
+          <section
+            className="rules-modal legend-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="legend-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="rules-heading">
+              <div className="eyebrow">ROLE LEGEND</div>
+              <h2 id="legend-title">
+                Everyone has a rule. Except the glitches.
+              </h2>
+              <button
+                className="close"
+                aria-label="Close legend"
+                onClick={() => setLegendOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="rules-content entry-legend">
+              <div className="role-list">
+                {ROLES.map((role) => (
+                  <div className="role-row" key={role}>
+                    <Robot role={role} />
+                    <strong>
+                      {role}
+                      {role === "GLITCH" ? " · YOUR TARGET" : ""}
+                    </strong>
+                    <p>{RULES[role]}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="rules-bottom">
+              <button
+                className="secondary"
+                onClick={() => {
+                  setLegendOpen(false);
+                  setRulesOpen(true);
+                }}
+              >
+                FULL BRIEFING
+              </button>
+              <button
+                className="start"
+                data-dialog-focus
+                onClick={() => setLegendOpen(false)}
+              >
+                GOT IT
               </button>
             </div>
           </section>

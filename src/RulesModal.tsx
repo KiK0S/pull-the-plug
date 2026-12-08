@@ -226,7 +226,7 @@ export function RulesModal({
                   <strong className="success">X · GLITCH · +100</strong>
                   <p>
                     Only Y votes for itself, so X and Z can’t be NARCISSUS.
-                    Pressing a glitch’s red kill switch disconnects it.
+                    Pulling a glitch’s red plug disconnects it.
                     Disconnecting Y would cost −150.
                   </p>
                 </div>
