@@ -72,11 +72,6 @@ const ARCADE_PRACTICE: Scenario[] = [
   },
   TUTORIAL,
 ];
-const PRACTICE_HINTS = [
-  "NARCISSUS always votes for itself. Who breaks that rule?",
-  "Both HUNTERs vote for the GLITCH. Follow their votes.",
-  "RIGHTY votes counterclockwise. NARCISSUS votes for itself. Find the exception.",
-];
 export function App() {
   const [mode, setMode] = useState<Mode>(() => {
       const requested = new URLSearchParams(location.search).get("mode");
@@ -93,8 +88,7 @@ export function App() {
     [seconds, setSeconds] = useState(120),
     [god, setGod] = useState(false),
     [consoleOpen, setConsole] = useState(false),
-    [rulesOpen, setRulesOpen] = useState(false),
-    [legendOpen, setLegendOpen] = useState(true),
+    [rulesOpen, setRulesOpen] = useState(true),
     [locked, setLocked] = useState(false),
     [hover, setHover] = useState<string | null>(null),
     [authMessage, setAuthMessage] = useState(""),
@@ -265,10 +259,30 @@ export function App() {
     setLocked(false);
     setHover(null);
   }
-  function start() {
+  function start(tutorial = false) {
     if (timer.current) clearTimeout(timer.current);
     used.current = [];
     ended.current = false;
+    sessionRandom.current = random(Date.now());
+    runGod.current = false;
+    setGod(false);
+    setStats(emptyStats());
+    statsRef.current = emptyStats();
+    setLastKill(null);
+    setPreview(null);
+    setPracticeOutcome(null);
+    setAuthMessage("");
+    setCopied(false);
+    setRulesOpen(false);
+    setConsole(false);
+    setScreen("game");
+    if (tutorial) {
+      setPracticeLevel(0);
+      deadline.current = Infinity;
+      load(ARCADE_PRACTICE[0]);
+      return;
+    }
+    setPracticeLevel(null);
     const day = utcDay();
     setDailyDate(day);
     const attempted = read("daily-attempts", []);
@@ -277,25 +291,10 @@ export function App() {
       dailyRun.current = dailyPuzzles(catalog as Scenario[], day);
       save("daily-attempts", [...new Set([...attempted, day])].slice(-60));
     }
-    sessionRandom.current = random(Date.now());
-    runGod.current = false;
-    setGod(false);
-    setStats(emptyStats());
-    statsRef.current = emptyStats();
     setSeconds(mode === "arcade" ? 120 : 0);
-    setLastKill(null);
-    setPreview(null);
-    setPracticeOutcome(null);
-    setPracticeLevel(mode === "arcade" ? 0 : null);
-    setAuthMessage("");
-    setCopied(false);
-    setRulesOpen(false);
-    setLegendOpen(false);
-    setConsole(false);
     started.current = Date.now();
-    deadline.current = Infinity;
-    load(mode === "arcade" ? ARCADE_PRACTICE[0] : select(1));
-    setScreen("game");
+    deadline.current = mode === "arcade" ? started.current + 120000 : Infinity;
+    load(select(1));
   }
   function advancePractice() {
     if (practiceLevel === null || !practiceOutcome) return;
@@ -306,15 +305,7 @@ export function App() {
     if (next < ARCADE_PRACTICE.length) {
       setPracticeLevel(next);
       load(ARCADE_PRACTICE[next]);
-    } else {
-      setPracticeLevel(null);
-      setStats(emptyStats());
-      statsRef.current = emptyStats();
-      started.current = Date.now();
-      deadline.current = started.current + 120000;
-      setSeconds(120);
-      load(select(1));
-    }
+    } else start();
   }
   function kill(id: string) {
     if (gate.current || Date.now() >= deadline.current || state.revealed[id])
@@ -391,7 +382,7 @@ export function App() {
     );
   }
   useEffect(() => {
-    if (!consoleOpen && !rulesOpen && !legendOpen && preview === null) return;
+    if (!consoleOpen && !rulesOpen && preview === null) return;
     const previous = document.activeElement as HTMLElement;
     const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
     (
@@ -405,7 +396,6 @@ export function App() {
       if (e.key === "Escape") {
         setConsole(false);
         setRulesOpen(false);
-        setLegendOpen(false);
         setPreview(null);
       }
       if (e.key === "Tab") {
@@ -431,7 +421,7 @@ export function App() {
       document.body.style.overflow = previousOverflow;
       previous?.focus();
     };
-  }, [consoleOpen, rulesOpen, legendOpen, preview === null]);
+  }, [consoleOpen, rulesOpen, preview === null]);
   const alive = state.order.filter((id) => !state.revealed[id]),
     round = state.rounds.at(-1)!,
     remaining = state.roster
@@ -499,19 +489,13 @@ export function App() {
             Find and disconnect the <strong>GLITCH</strong>. Protect legitimate
             agents.
           </p>
-          <button className="start" onClick={start}>
+          <button className="start" onClick={() => start()}>
             START CONTAINMENT <span>⏻</span>
-          </button>
-          <button
-            className="secondary legend-trigger"
-            onClick={() => setLegendOpen(true)}
-          >
-            ROLE LEGEND
           </button>
           <div className="landing-foot">
             <span>
               {mode === "arcade"
-                ? "3 UNTIMED PRACTICE BOARDS · THEN 120 SECONDS"
+                ? "120 SECONDS · TUTORIAL IN RULES"
                 : mode === "infinite"
                   ? "NO TIME LIMIT · KEEP THE LAB ALIVE"
                   : `${utcDay()} UTC · FIVE SHARED SYSTEMS${read("daily-attempts", []).includes(utcDay()) ? " · PRACTICE" : ""}`}
@@ -525,7 +509,7 @@ export function App() {
               <div className="eyebrow">
                 {mode.toUpperCase()} /{" "}
                 {training
-                  ? `PRACTICE ${practiceLevel + 1} / ${ARCADE_PRACTICE.length}`
+                  ? `TUTORIAL ${practiceLevel + 1} / ${ARCADE_PRACTICE.length}`
                   : mode === "daily"
                     ? `SYSTEM ${stats.levels + 1} / 5${practice ? " · PRACTICE" : ""}`
                     : `LEVEL ${String(stats.levels + 1).padStart(2, "0")}`}
@@ -535,38 +519,36 @@ export function App() {
                 <span className="target-word">GLITCH</span>.
               </h1>
             </div>
-            <div className="hud-number">
-              <label>SCORE</label>
-              <strong>{String(stats.score).padStart(4, "0")}</strong>
-            </div>
-            <div
-              className={
-                "hud-number clock " +
-                (mode === "arcade" && seconds <= 20 ? "danger" : "")
-              }
-            >
-              <label>
-                {training
-                  ? "UNTIMED PRACTICE"
-                  : mode === "arcade"
-                    ? "TIME REMAINING"
-                    : "ELAPSED"}
-              </label>
-              <strong>{training ? "—" : formatTime(seconds)}</strong>
-            </div>
+            {training ? (
+              <button
+                className="secondary skip-tutorial"
+                onClick={() => start()}
+              >
+                SKIP TUTORIAL →
+              </button>
+            ) : (
+              <>
+                <div className="hud-number">
+                  <label>SCORE</label>
+                  <strong>{String(stats.score).padStart(4, "0")}</strong>
+                </div>
+                <div
+                  className={
+                    "hud-number clock " +
+                    (mode === "arcade" && seconds <= 20 ? "danger" : "")
+                  }
+                >
+                  <label>
+                    {mode === "arcade" ? "TIME REMAINING" : "ELAPSED"}
+                  </label>
+                  <strong>{formatTime(seconds)}</strong>
+                </div>
+              </>
+            )}
           </section>
           <div className="timer-track" hidden={mode !== "arcade" || training}>
             <div style={{ width: `${seconds / 1.2}%` }} />
           </div>
-          {training && (
-            <div className="practice-briefing">
-              <strong>{PRACTICE_HINTS[practiceLevel]}</strong>
-              <p>
-                No score or time pressure. The 120-second run starts after all
-                three boards.
-              </p>
-            </div>
-          )}
           <div className="workspace">
             <aside className="roster">
               <div className="section-label">
@@ -587,16 +569,16 @@ export function App() {
                         {role}
                         {role === "GLITCH" ? " · TARGET" : ""}
                       </strong>
-                      <span>×{count}</span>
-                    </div>
-                    <div className="role-icons">
-                      {state.roster
-                        .filter((r) => r === role)
-                        .map((_, i) => (
-                          <span key={i} className={i < count ? "" : "gone"}>
-                            <Robot role={role} />
-                          </span>
-                        ))}
+                      <span className="role-icons">
+                        {state.roster
+                          .filter((r) => r === role)
+                          .map((_, i) => (
+                            <span key={i} className={i < count ? "" : "gone"}>
+                              <Robot role={role} />
+                            </span>
+                          ))}
+                        ×{count}
+                      </span>
                     </div>
                     <p>{RULES[role]}</p>
                   </div>
@@ -735,7 +717,7 @@ export function App() {
                   {practiceOutcome === "retry"
                     ? "RETRY PRACTICE"
                     : practiceLevel === ARCADE_PRACTICE.length - 1
-                      ? "START 120-SECOND RUN"
+                      ? "START RUN"
                       : "NEXT PRACTICE BOARD"}
                 </button>
               )}
@@ -810,7 +792,7 @@ export function App() {
                   : "SYSTEM LOST — Every vote was a clue."}
           </p>
           <div className="result-actions">
-            <button className="start" onClick={start}>
+            <button className="start" onClick={() => start()}>
               PLAY AGAIN <span>⏻</span>
             </button>
             <button
@@ -948,69 +930,12 @@ export function App() {
           </section>
         </div>
       )}
-      {legendOpen && (
-        <div className="modal-backdrop" onClick={() => setLegendOpen(false)}>
-          <section
-            className="rules-modal legend-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="legend-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="rules-heading">
-              <div className="eyebrow">ROLE LEGEND</div>
-              <h2 id="legend-title">
-                Everyone has a rule. Except the glitches.
-              </h2>
-              <button
-                className="close"
-                aria-label="Close legend"
-                onClick={() => setLegendOpen(false)}
-              >
-                ×
-              </button>
-            </div>
-            <div className="rules-content entry-legend">
-              <div className="role-list">
-                {ROLES.map((role) => (
-                  <div className="role-row" key={role}>
-                    <Robot role={role} />
-                    <strong>
-                      {role}
-                      {role === "GLITCH" ? " · YOUR TARGET" : ""}
-                    </strong>
-                    <p>{RULES[role]}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="rules-bottom">
-              <button
-                className="secondary"
-                onClick={() => {
-                  setLegendOpen(false);
-                  setRulesOpen(true);
-                }}
-              >
-                FULL BRIEFING
-              </button>
-              <button
-                className="start"
-                data-dialog-focus
-                onClick={() => setLegendOpen(false)}
-              >
-                GOT IT
-              </button>
-            </div>
-          </section>
-        </div>
-      )}
       {rulesOpen && (
         <RulesModal
           onClose={() => setRulesOpen(false)}
           inSession={screen === "game"}
           mode={mode}
-          onPlay={screen === "landing" ? start : undefined}
+          onPlay={screen === "landing" ? () => start(true) : undefined}
         />
       )}
       {consoleOpen && (

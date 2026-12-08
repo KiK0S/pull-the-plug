@@ -36,7 +36,7 @@ The inspector is development-only terminal tooling. It prints candidate worlds, 
 
 ## Rules
 
-The role legend is visible on entry; the interactive tour is available through Rules. Arcade begins with three untimed practice boards: NARCISSUS + GLITCH, two HUNTERs + GLITCH, then RIGHTY + NARCISSUS + GLITCH. Mistakes can be retried. After the third board, Start 120-second run begins scored play at zero points. Practice does not award achievements or personal bests.
+The Rules popup opens on page load with the role legend, followed by an optional briefing. Finishing the briefing from the landing page launches three untimed tutorial boards: NARCISSUS + GLITCH, two HUNTERs + GLITCH, then RIGHTY + NARCISSUS + GLITCH. Mistakes can be retried, and Skip tutorial starts the selected mode immediately. Tutorial boards do not award points, achievements or personal bests.
 
 Agents sit in fixed clockwise identifier order. Directions are from each agent’s point of view, facing the center: LEFTY votes clockwise; RIGHTY votes counterclockwise. Offline agents are skipped. Every connected agent votes simultaneously; self-votes are legal. Roles remain fixed for a level.
 
@@ -67,6 +67,6 @@ Persisted local data consists of recent puzzle IDs, achievements, and personal b
 
 ### Session modes
 
-Use the header selector before starting a run. Arcade lasts 120 seconds after untimed practice; Infinite has no deadline. End Run saves an untimed session and allows switching modes. Both end if a system loses its last non-glitch.
+Use the header selector before starting a run. Arcade lasts 120 seconds; Infinite has no deadline. End Run saves an untimed session and allows switching modes. Both end if a system loses its last non-glitch.
 
 Daily selects five scenarios, one from each difficulty bucket 1–5, using the UTC date and sorted catalog IDs. Every player on the same catalog version receives the same boards, independently of local play history. The date is fixed when the run starts. Only the first attempt on that browser counts; subsequent attempts are practice. Completed first attempts rank by score, then elapsed seconds, with normal and exploited records separated. There is no shared leaderboard; clearing browser storage resets local attempt tracking. Catalog changes may change Daily puzzles, so keep the catalog stable during a daily challenge.

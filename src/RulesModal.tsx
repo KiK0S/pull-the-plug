@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { Mode } from "./modes";
 import { Robot } from "./Robot";
-import type { Role } from "./engine/game";
+import { ROLES, RULES, type Role } from "./engine/game";
 const TITLES = [
+  "Everyone has a rule. Except the glitches.",
   "The lab is on lockdown.",
   "Read the system.",
   "Disconnect a glitch.",
@@ -113,6 +114,7 @@ export function RulesModal({
   onPlay?: () => void;
 }) {
   const [step, setStep] = useState(0);
+  const tour = step - 1;
   const content = useRef<HTMLDivElement>(null),
     title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -122,8 +124,8 @@ export function RulesModal({
   const examples: DemoAgent[] = ["X", "Y", "Z"].map((id) => ({
     id,
     vote: "Y",
-    offline: step === 2 && id === "X",
-    role: step === 2 && id === "X" ? "GLITCH" : undefined,
+    offline: tour === 2 && id === "X",
+    role: tour === 2 && id === "X" ? "GLITCH" : undefined,
   }));
   const next = () =>
     step < TITLES.length - 1
@@ -143,8 +145,10 @@ export function RulesModal({
         <div className="rules-heading">
           <div className="eyebrow">
             {step === 0
-              ? "NIGHT SHIFT / INCIDENT 01"
-              : `HOW TO PLAY · ${step} / 4`}
+              ? "ROLE LEGEND"
+              : tour === 0
+                ? "NIGHT SHIFT / INCIDENT 01"
+                : `HOW TO PLAY · ${tour} / 4`}
           </div>
           <h2 id="rules-title" ref={title} data-dialog-focus tabIndex={-1}>
             {TITLES[step]}
@@ -161,6 +165,22 @@ export function RulesModal({
           aria-label="Game tour"
         >
           {step === 0 && (
+            <div className="entry-legend">
+              <div className="role-list">
+                {ROLES.map((role) => (
+                  <div className="role-row" key={role}>
+                    <Robot role={role} />
+                    <strong>
+                      {role}
+                      {role === "GLITCH" ? " · YOUR TARGET" : ""}
+                    </strong>
+                    <p>{RULES[role]}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {tour === 0 && (
             <div className="mission-briefing">
               <svg
                 className="lab-art"
@@ -200,12 +220,12 @@ export function RulesModal({
               </div>
             </div>
           )}
-          {step > 0 && step < 3 && (
+          {tour > 0 && tour < 3 && (
             <>
               <div className="tour-roster">
                 <div>
                   <strong>
-                    GLITCH <b>×{step === 2 ? 1 : 2}</b>
+                    GLITCH <b>×{tour === 2 ? 1 : 2}</b>
                   </strong>
                   <span>Can vote for anyone.</span>
                 </div>
@@ -217,7 +237,7 @@ export function RulesModal({
                 </div>
               </div>
               <DemoBoard agents={examples} />
-              {step === 1 ? (
+              {tour === 1 ? (
                 <p className="tour-caption">
                   Identities are hidden. Match votes to the role counts.
                 </p>
@@ -226,14 +246,14 @@ export function RulesModal({
                   <strong className="success">X · GLITCH · +100</strong>
                   <p>
                     Only Y votes for itself, so X and Z can’t be NARCISSUS.
-                    Pulling a glitch’s red plug disconnects it.
-                    Disconnecting Y would cost −150.
+                    Pulling a glitch’s red plug disconnects it. Disconnecting Y
+                    would cost −150.
                   </p>
                 </div>
               )}
             </>
           )}
-          {step === 3 && (
+          {tour === 3 && (
             <>
               <div className="tour-figures">
                 {(
@@ -261,7 +281,7 @@ export function RulesModal({
               </p>
             </>
           )}
-          {step === 4 && (
+          {tour === 4 && (
             <>
               <div className="tour-scoreboard">
                 <div>
@@ -297,8 +317,8 @@ export function RulesModal({
                 </span>
               </div>
               <p className="tour-caption">
-                Clear all glitches to advance. Losing the last non-glitch ends your
-                run.
+                Clear all glitches to advance. Losing the last non-glitch ends
+                your run.
                 {mode === "arcade"
                   ? " Arcade gives you 120 seconds."
                   : mode === "infinite"
@@ -319,18 +339,24 @@ export function RulesModal({
             ))}
           </div>
           <div className="tour-nav">
-            {step > 0 && (
+            {step > 0 ? (
               <button className="secondary" onClick={() => setStep(step - 1)}>
                 BACK
+              </button>
+            ) : (
+              <button className="secondary" onClick={onClose}>
+                GOT IT
               </button>
             )}
             <button className="tour-next" onClick={next}>
               {step < TITLES.length - 1
                 ? step === 0
-                  ? "BEGIN BRIEFING"
-                  : "NEXT"
+                  ? "FULL BRIEFING"
+                  : step === 1
+                    ? "BEGIN BRIEFING"
+                    : "NEXT"
                 : onPlay
-                  ? "PLAY"
+                  ? "PLAY TUTORIAL"
                   : inSession
                     ? "BACK TO GAME"
                     : "DONE"}

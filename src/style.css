@@ -1719,10 +1719,6 @@ footer .public-key:hover {
   border: 1px solid #333;
   border-radius: 6px;
 }
-.entry-legend summary {
-  cursor: pointer;
-  font-size: 12px;
-}
 .entry-legend .role-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1734,19 +1730,6 @@ footer .public-key:hover {
 .entry-legend .role-row p {
   font-size: 12px;
   margin: 6px 0;
-}
-.practice-briefing {
-  padding: 16px 20px;
-  margin: 16px 0;
-  border: 1px solid #444;
-  border-radius: 6px;
-  background: #181818;
-}
-.practice-briefing p {
-  margin: 6px 0 0;
-  color: #bbb;
-  font-size: 13px;
-  line-height: 1.5;
 }
 .practice-next {
   margin: 12px 0;
@@ -1768,9 +1751,14 @@ footer .public-key:hover {
 
 .role-icons {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 4px;
-  margin-top: 8px;
+}
+.role-icons > span {
+  display: flex;
+}
+.role-row > div {
+  align-items: center;
 }
 .role-icons .robot {
   width: 26px;
@@ -1849,21 +1837,19 @@ footer .public-key:hover {
 .entry-legend .role-row:last-child {
   color: var(--red);
 }
-.legend-modal {
-  max-width: 680px;
-}
-.legend-modal .entry-legend {
+.tour-content .entry-legend {
   max-width: none;
   margin: 0;
+  padding: 0;
   border: 0;
-  border-radius: 0;
-}
-.legend-trigger {
-  display: block;
-  margin: 20px 0;
+  background: none;
 }
 @media (min-width: 651px) {
-  .legend-modal .role-row:nth-child(2) {
+  .tour-content .entry-legend .role-row:nth-child(2) {
     border-top: 0;
   }
+}
+.skip-tutorial {
+  align-self: flex-start;
+  white-space: nowrap;
 }

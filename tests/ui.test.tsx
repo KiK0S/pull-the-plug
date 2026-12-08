@@ -13,8 +13,6 @@ const click = (selector: string) =>
   });
 const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms));
 const closeTour = () => {
-  if (container.querySelector(".legend-modal"))
-    click('[aria-label="Close legend"]');
   if (container.querySelector(".rules-modal"))
     click('[aria-label="Close rules"]');
 };
@@ -62,11 +60,10 @@ const choose = (index: number) => {
   closeTour();
   click(`.mode-toggle button:nth-child(${index})`);
 };
-const finishPractice = () => {
-  for (const id of ["B", "B", "C"]) {
-    kill(id);
-    click(".practice-next");
-  }
+const startTutorial = () => {
+  closeTour();
+  click(".rules-trigger");
+  for (let i = 0; i < 6; i++) click(".tour-next");
 };
 const level = () => container.querySelector(".hud .eyebrow")?.textContent;
 const clearLevel = () => {
@@ -77,38 +74,48 @@ const clearLevel = () => {
   }
 };
 describe("session and interface", () => {
-  it("starts arcade with untimed practice and no revealed identities", () => {
+  it("starts arcade straight into the timed run with no revealed identities", () => {
     start();
-    expect(level()).toContain("PRACTICE 1 / 3");
-    expect(container.querySelectorAll(".agent")).toHaveLength(2);
+    expect(level()).toContain("LEVEL 01");
     expect(container.querySelectorAll(".revealed-role")).toHaveLength(0);
+    expect(container.querySelector(".clock strong")?.textContent).toBe("02:00");
+    expect(container.querySelector(".skip-tutorial")).toBeNull();
+  });
+  it("runs the tutorial from the rulebook with toasts and no hint copy", () => {
+    startTutorial();
+    expect(level()).toContain("TUTORIAL 1 / 3");
+    expect(container.querySelector(".clock")).toBeNull();
+    expect(container.textContent).not.toContain("No score or time pressure");
     expect(
       [...container.querySelectorAll(".vote")].map((e) => e.textContent),
     ).toEqual(["A → A", "B → A"]);
-    expect(container.querySelector(".clock strong")?.textContent).toBe("—");
     expect(container.querySelectorAll(".role-icons .robot")).toHaveLength(2);
-  });
-  it("shows a toast with the disconnected agent and starts the timer after practice", () => {
-    start();
     kill("B");
     expect(container.querySelector(".kill-toast.glitch")?.textContent).toContain(
       "GLITCH",
     );
     click(".practice-next");
-    expect(level()).toContain("PRACTICE 2 / 3");
+    expect(level()).toContain("TUTORIAL 2 / 3");
     kill("B");
     click(".practice-next");
     kill("A");
     expect(container.querySelector(".kill-toast.innocent")).not.toBeNull();
     click(".practice-next");
-    expect(level()).toContain("PRACTICE 3 / 3");
+    expect(level()).toContain("TUTORIAL 3 / 3");
     kill("C");
     click(".practice-next");
     expect(level()).toContain("LEVEL 01");
     expect(container.querySelector(".clock strong")?.textContent).toBe("02:00");
+  });
+  it("skips the tutorial into a clean timed run", () => {
+    startTutorial();
+    kill("A");
+    click(".skip-tutorial");
+    expect(level()).toContain("LEVEL 01");
     expect(container.querySelector(".hud-number strong")?.textContent).toBe(
       "0000",
     );
+    expect(container.querySelector(".clock strong")?.textContent).toBe("02:00");
   });
   it("blocks duplicate activation and progresses immediately after containment", () => {
     choose(2);
@@ -155,7 +162,6 @@ describe("session and interface", () => {
   });
   it("expires at the global deadline, including with the override open", () => {
     start();
-    finishPractice();
     advance(119000);
     expect(container.textContent).toContain("00:01");
     click(".public-key");
@@ -165,7 +171,6 @@ describe("session and interface", () => {
   });
   it("keeps the original global deadline across levels", () => {
     start();
-    finishPractice();
     advance(60000);
     unlock();
     clearLevel();
@@ -193,7 +198,6 @@ describe("session and interface", () => {
   });
   it("stores arcade bests separately from root runs", () => {
     start();
-    finishPractice();
     advance(120000);
     expect(container.querySelector(".results")).not.toBeNull();
     expect(localStorage.getItem("best-normal")).toBe("0");
@@ -224,17 +228,15 @@ describe("game tour", () => {
   const openTour = (steps = 0) => {
     closeTour();
     click(".rules-trigger");
-    for (let i = 0; i < steps; i++) click(".tour-next");
+    for (let i = 0; i <= steps; i++) click(".tour-next");
   };
-  it("shows the role legend on page load and the tour only from Rules", () => {
-    expect(container.querySelector(".legend-modal")).not.toBeNull();
-    expect(container.querySelectorAll(".legend-modal .robot")).toHaveLength(8);
-    click('[aria-label="Close legend"]');
+  it("opens on the role legend at page load and from Rules", () => {
+    expect(
+      container.querySelectorAll(".rules-modal .entry-legend .robot"),
+    ).toHaveLength(8);
+    click(".tour-bottom .secondary");
     expect(container.querySelector(".rules-modal")).toBeNull();
-    click(".legend-trigger");
-    click(".legend-modal .secondary");
-    expect(container.querySelector(".legend-modal")).toBeNull();
-    click('[aria-label="Close rules"]');
+    expect(container.querySelector(".landing .entry-legend")).toBeNull();
     openTour();
     expect(container.textContent).toContain("The lab is on lockdown.");
     click(".tour-next");
@@ -274,19 +276,16 @@ describe("game tour", () => {
       ),
     ).toEqual(["LEFTY → B", "RIGHTY → C", "LEFTY → C"]);
   });
-  it("starts arcade practice after the final tour step", () => {
+  it("starts the tutorial after the final tour step", () => {
     openTour(4);
     expect(container.textContent).toContain("Keep the lab alive.");
     click(".tour-next");
     expect(container.querySelector(".rules-modal")).toBeNull();
-    expect(level()).toContain("PRACTICE 1 / 3");
-    expect(container.querySelector(".hud-number strong")?.textContent).toBe(
-      "0000",
-    );
+    expect(level()).toContain("TUTORIAL 1 / 3");
+    expect(container.querySelector(".skip-tutorial")).not.toBeNull();
   });
   it("keeps the active session clock running and dismisses at expiry", () => {
     start();
-    finishPractice();
     click(".rules-trigger");
     advance(1000);
     expect(container.querySelector(".clock strong")?.textContent).toBe("01:59");
