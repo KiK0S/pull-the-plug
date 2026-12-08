@@ -3,13 +3,14 @@ import type { Mode } from "./modes";
 import { Robot } from "./Robot";
 import { ROLES, RULES, type Role } from "./engine/game";
 const TITLES = [
-  "Everyone has a rule. Except the glitches.",
   "The lab is on lockdown.",
   "Read the system.",
   "Disconnect a glitch.",
   "Follow the direction.",
   "Keep the lab alive.",
+  "Everyone has a rule. Except the glitches.",
 ];
+const ROLES_STEP = TITLES.length - 1;
 type DemoAgent = { id: string; vote?: string; role?: Role; offline?: boolean };
 function DemoBoard({ agents }: { agents: DemoAgent[] }) {
   const points = agents.map((agent, index) => ({
@@ -114,7 +115,6 @@ export function RulesModal({
   onPlay?: () => void;
 }) {
   const [step, setStep] = useState(0);
-  const tour = step - 1;
   const content = useRef<HTMLDivElement>(null),
     title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -124,8 +124,8 @@ export function RulesModal({
   const examples: DemoAgent[] = ["X", "Y", "Z"].map((id) => ({
     id,
     vote: "Y",
-    offline: tour === 2 && id === "X",
-    role: tour === 2 && id === "X" ? "GLITCH" : undefined,
+    offline: step === 2 && id === "X",
+    role: step === 2 && id === "X" ? "GLITCH" : undefined,
   }));
   const next = () =>
     step < TITLES.length - 1
@@ -145,10 +145,10 @@ export function RulesModal({
         <div className="rules-heading">
           <div className="eyebrow">
             {step === 0
-              ? "ROLE LEGEND"
-              : tour === 0
-                ? "NIGHT SHIFT / INCIDENT 01"
-                : `HOW TO PLAY · ${tour} / 4`}
+              ? "NIGHT SHIFT / INCIDENT 01"
+              : step === ROLES_STEP
+                ? "ROLES"
+                : `HOW TO PLAY · ${step} / 4`}
           </div>
           <h2 id="rules-title" ref={title} data-dialog-focus tabIndex={-1}>
             {TITLES[step]}
@@ -164,7 +164,7 @@ export function RulesModal({
           role="region"
           aria-label="Game tour"
         >
-          {step === 0 && (
+          {step === ROLES_STEP && (
             <div className="entry-legend">
               <div className="role-list">
                 {ROLES.map((role) => (
@@ -180,7 +180,7 @@ export function RulesModal({
               </div>
             </div>
           )}
-          {tour === 0 && (
+          {step === 0 && (
             <div className="mission-briefing">
               <svg
                 className="lab-art"
@@ -220,12 +220,12 @@ export function RulesModal({
               </div>
             </div>
           )}
-          {tour > 0 && tour < 3 && (
+          {step > 0 && step < 3 && (
             <>
               <div className="tour-roster">
                 <div>
                   <strong>
-                    GLITCH <b>×{tour === 2 ? 1 : 2}</b>
+                    GLITCH <b>×{step === 2 ? 1 : 2}</b>
                   </strong>
                   <span>Can vote for anyone.</span>
                 </div>
@@ -237,7 +237,7 @@ export function RulesModal({
                 </div>
               </div>
               <DemoBoard agents={examples} />
-              {tour === 1 ? (
+              {step === 1 ? (
                 <p className="tour-caption">
                   Identities are hidden. Match votes to the role counts.
                 </p>
@@ -253,7 +253,7 @@ export function RulesModal({
               )}
             </>
           )}
-          {tour === 3 && (
+          {step === 3 && (
             <>
               <div className="tour-figures">
                 {(
@@ -281,7 +281,7 @@ export function RulesModal({
               </p>
             </>
           )}
-          {tour === 4 && (
+          {step === 4 && (
             <>
               <div className="tour-scoreboard">
                 <div>
@@ -339,22 +339,14 @@ export function RulesModal({
             ))}
           </div>
           <div className="tour-nav">
-            {step > 0 ? (
+            {step > 0 && (
               <button className="secondary" onClick={() => setStep(step - 1)}>
                 BACK
-              </button>
-            ) : (
-              <button className="secondary" onClick={onClose}>
-                GOT IT
               </button>
             )}
             <button className="tour-next" onClick={next}>
               {step < TITLES.length - 1
-                ? step === 0
-                  ? "FULL BRIEFING"
-                  : step === 1
-                    ? "BEGIN BRIEFING"
-                    : "NEXT"
+                ? "NEXT"
                 : onPlay
                   ? "PLAY TUTORIAL"
                   : inSession

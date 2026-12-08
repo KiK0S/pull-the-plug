@@ -228,20 +228,20 @@ describe("game tour", () => {
   const openTour = (steps = 0) => {
     closeTour();
     click(".rules-trigger");
-    for (let i = 0; i <= steps; i++) click(".tour-next");
+    for (let i = 0; i < steps; i++) click(".tour-next");
   };
-  it("opens on the role legend at page load and from Rules", () => {
+  it("opens on the story at page load, then rules, then roles", () => {
+    expect(container.textContent).toContain("The lab is on lockdown.");
+    expect(container.textContent).not.toContain("BRIEFING");
+    click(".tour-next");
+    expect(container.querySelectorAll(".tour-agent")).toHaveLength(3);
+    for (let i = 0; i < 4; i++) click(".tour-next");
     expect(
       container.querySelectorAll(".rules-modal .entry-legend .robot"),
     ).toHaveLength(8);
-    click(".tour-bottom .secondary");
-    expect(container.querySelector(".rules-modal")).toBeNull();
-    expect(container.querySelector(".landing .entry-legend")).toBeNull();
-    openTour();
-    expect(container.textContent).toContain("The lab is on lockdown.");
-    click(".tour-next");
-    expect(container.querySelectorAll(".tour-agent")).toHaveLength(3);
     expect(container.querySelector(".rules-library")).toBeNull();
+    closeTour();
+    expect(container.querySelector(".landing .entry-legend")).toBeNull();
   });
   it("reopens from Rules and restores keyboard focus on Escape", () => {
     closeTour();
@@ -277,8 +277,8 @@ describe("game tour", () => {
     ).toEqual(["LEFTY → B", "RIGHTY → C", "LEFTY → C"]);
   });
   it("starts the tutorial after the final tour step", () => {
-    openTour(4);
-    expect(container.textContent).toContain("Keep the lab alive.");
+    openTour(5);
+    expect(container.textContent).toContain("Except the glitches.");
     click(".tour-next");
     expect(container.querySelector(".rules-modal")).toBeNull();
     expect(level()).toContain("TUTORIAL 1 / 3");
