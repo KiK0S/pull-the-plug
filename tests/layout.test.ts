@@ -50,10 +50,10 @@ it("keeps every card and self-vote curve within desktop, tablet and phone boards
 it("the guide deduction follows only from its published example", () => {
   const example: PublicState = {
     order: ["X", "Y", "Z"],
-    roster: ["NARCISSUS", "ROGUE", "ROGUE"],
+    roster: ["NARCISSUS", "GLITCH", "GLITCH"],
     revealed: {},
     rounds: [{ alive: ["X", "Y", "Z"], votes: { X: "Y", Y: "Y", Z: "Y" } }],
   };
-  expect(solve(example).rogue).toEqual(["X", "Z"]);
+  expect(solve(example).glitch).toEqual(["X", "Z"]);
   expect(solve(example).legitimate).toEqual(["Y"]);
 });

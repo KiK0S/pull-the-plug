@@ -15,7 +15,7 @@ export const DIFFICULTY_WEIGHTS = {
 export function validate(s: Scenario): Metrics | null {
   const first = begin(s),
     initial = solve(first);
-  if (!initial.worlds.length || !initial.rogue.length) return null;
+  if (!initial.worlds.length || !initial.glitch.length) return null;
   const worldsByTurn: number[] = [],
     safeByTurn: number[] = [];
   let historyEssentialStates = 0,
@@ -32,21 +32,21 @@ export function validate(s: Scenario): Metrics | null {
     )
       return false;
     worldsByTurn.push(result.worlds.length);
-    safeByTurn.push(result.rogue.length);
+    safeByTurn.push(result.glitch.length);
     depth = Math.max(depth, d);
-    if (result.rogue.length === 1) forcedDecisions++;
+    if (result.glitch.length === 1) forcedDecisions++;
     if (state.rounds.length > 1) {
       const currentOnly = solve(state, [state.rounds.length - 1]);
       historyGain += Math.max(
         0,
         currentOnly.worlds.length - result.worlds.length,
       );
-      if (!currentOnly.rogue.length && result.rogue.length)
+      if (!currentOnly.glitch.length && result.glitch.length)
         historyEssentialStates++;
     }
-    if (!result.rogue.length) return false;
+    if (!result.glitch.length) return false;
     let all = true;
-    for (const id of result.rogue) {
+    for (const id of result.glitch) {
       const next = disconnect(s, state, id);
       if (next.outcome === "won") {
         paths++;
@@ -62,12 +62,12 @@ export function validate(s: Scenario): Metrics | null {
     0,
   );
   const n = first.order.length,
-    r = first.roster.filter((x) => x === "ROGUE").length;
+    r = first.roster.filter((x) => x === "GLITCH").length;
   let randomPerfect = 1;
   for (let i = 0; i < r; i++) randomPerfect *= (r - i) / (n - i);
   return {
     initialWorlds: initial.worlds.length,
-    safeMoves: initial.rogue.length,
+    safeMoves: initial.glitch.length,
     paths,
     depth,
     historyGain,

@@ -23,7 +23,7 @@ describe("constraints", () => {
     id: "rules",
     seed: 42,
     difficulty: 1,
-    roles: { A: "RIGHTY", B: "ROGUE", C: "NARCISSUS", D: "ROGUE" },
+    roles: { A: "RIGHTY", B: "GLITCH", C: "NARCISSUS", D: "GLITCH" },
     strategy: 0,
   };
   const state = begin(s);
@@ -36,7 +36,7 @@ describe("constraints", () => {
     ["TRAITOR", ["A", "C"]],
     ["SWITCH", ["B"]],
     ["STUBBORN", ["A", "B", "C", "D"]],
-    ["ROGUE", ["A", "B", "C", "D"]],
+    ["GLITCH", ["A", "B", "C", "D"]],
   ] as const)("%s permits exactly its documented targets", (role, targets) =>
     expect(permitted(role, "A", s.roles, state, 0)).toEqual(targets),
   );
@@ -65,21 +65,21 @@ describe("solver and transitions", () => {
   it("publishes a stable multiset order that does not encode identities", () => {
     const swapped = {
       ...TUTORIAL,
-      roles: { A: "NARCISSUS", B: "RIGHTY", C: "ROGUE" } as Scenario["roles"],
+      roles: { A: "NARCISSUS", B: "RIGHTY", C: "GLITCH" } as Scenario["roles"],
     };
     expect(begin(swapped).roster).toEqual(begin(TUTORIAL).roster);
   });
   it("solves the specified tutorial", () => {
     const result = solve(begin(TUTORIAL));
     expect(result.worlds).toEqual([TUTORIAL.roles]);
-    expect(result.rogue).toEqual(["C"]);
+    expect(result.glitch).toEqual(["C"]);
     expect(result.legitimate).toEqual(["A", "B"]);
   });
   it("deduplicates role assignments", () =>
     expect(
-      assignments(["A", "B", "C"], ["ROGUE", "ROGUE", "LEFTY"]),
+      assignments(["A", "B", "C"], ["GLITCH", "GLITCH", "LEFTY"]),
     ).toHaveLength(3));
-  it("never narrows rogue votes to a generation strategy", () => {
+  it("never narrows glitch votes to a generation strategy", () => {
     for (const target of ["A", "B", "C"]) {
       const state = begin(TUTORIAL);
       state.rounds[0].votes.C = target;
@@ -89,7 +89,7 @@ describe("solver and transitions", () => {
   it("requires public reveals and all historical evidence", () => {
     const s = scenarios.find((s) => s.metadata!.historyGain > 0)!;
     let state = begin(s);
-    state = disconnect(s, state, solve(state).rogue[0]).state;
+    state = disconnect(s, state, solve(state).glitch[0]).state;
     expect(solve(state).worlds).toContainEqual(s.roles);
     for (const w of solve(state).worlds)
       for (const [id, role] of Object.entries(state.revealed))
@@ -98,7 +98,7 @@ describe("solver and transitions", () => {
   it("ignores injected hidden data", () => {
     const state = begin(TUTORIAL);
     expect(
-      solve({ ...state, roles: { A: "ROGUE" }, strategy: 999 } as PublicState),
+      solve({ ...state, roles: { A: "GLITCH" }, strategy: 999 } as PublicState),
     ).toEqual(solve(state));
   });
   it("reveals mistakes, preserves history, and loses only on the last legitimate agent", () => {
@@ -111,29 +111,29 @@ describe("solver and transitions", () => {
     expect(disconnect(TUTORIAL, first.state, "B").outcome).toBe("lost");
     expect(state.revealed).toEqual({});
   });
-  it("wins immediately after the final rogue", () => {
+  it("wins immediately after the final glitch", () => {
     const result = disconnect(TUTORIAL, begin(TUTORIAL), "C");
     expect(result.outcome).toBe("won");
-    expect(result.state.revealed.C).toBe("ROGUE");
+    expect(result.state.revealed.C).toBe("GLITCH");
   });
   it("rejects duplicate and nonexistent disconnections", () => {
     const first = disconnect(TUTORIAL, begin(TUTORIAL), "A");
     expect(disconnect(TUTORIAL, first.state, "A").outcome).toBe("ignored");
     expect(disconnect(TUTORIAL, first.state, "Z").outcome).toBe("ignored");
   });
-  it("allows ambiguity while identifying a safe rogue", () => {
+  it("allows ambiguity while identifying a safe glitch", () => {
     const s = scenarios.find((s) => s.metadata!.initialWorlds > 1)!;
     const result = solve(begin(s));
     expect(result.worlds.length).toBeGreaterThan(1);
-    expect(result.rogue.length).toBeGreaterThan(0);
-    for (const id of result.rogue)
-      expect(result.worlds.every((w) => w[id] === "ROGUE")).toBe(true);
+    expect(result.glitch.length).toBeGreaterThan(0);
+    for (const id of result.glitch)
+      expect(result.worlds.every((w) => w[id] === "GLITCH")).toBe(true);
   });
   it("rejects a legal but unsolvable observation", () => {
     const s: Scenario = {
       ...TUTORIAL,
       initial: { A: "C", B: "A", C: "B" },
-      roles: { A: "RIGHTY", B: "RIGHTY", C: "ROGUE" },
+      roles: { A: "RIGHTY", B: "RIGHTY", C: "GLITCH" },
     };
     expect(validate(s)).toBeNull();
   });
@@ -180,7 +180,7 @@ describe("catalog guarantees", () => {
   it("requires sequential discovery in hard buckets and history at the top", () => {
     for (const s of scenarios.filter((s) => s.difficulty >= 5)) {
       expect(s.metadata!.safeMoves).toBeLessThan(
-        Object.values(s.roles).filter((r) => r === "ROGUE").length,
+        Object.values(s.roles).filter((r) => r === "GLITCH").length,
       );
       if (s.difficulty >= 6)
         expect(s.metadata!.historyEssentialStates).toBeGreaterThan(0);
@@ -203,10 +203,10 @@ describe("catalog guarantees", () => {
 });
 describe("score and override", () => {
   it("rewards perfect containment and penalizes casualties", () => {
-    expect(moveScore("ROGUE", false, false)).toBe(100);
+    expect(moveScore("GLITCH", false, false)).toBe(100);
     expect(moveScore("LEFTY", false, false)).toBe(-150);
-    expect(moveScore("ROGUE", true, true)).toBe(400);
-    expect(moveScore("ROGUE", true, false)).toBe(200);
+    expect(moveScore("GLITCH", true, true)).toBe(400);
+    expect(moveScore("GLITCH", true, false)).toBe(200);
   });
   it("uses the fixed modulus and accepts prime factors in either order", () => {
     expect(MODULUS).toBe(67667);

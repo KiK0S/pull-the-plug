@@ -1,22 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import type { Mode } from "./modes";
 import { Robot } from "./Robot";
-import { permitted, type Role, type PublicState } from "./engine/game";
+import type { Role } from "./engine/game";
 const TITLES = [
   "The lab is on lockdown.",
   "Read the system.",
-  "Try a kill switch.",
-  "Follow the next round.",
+  "Disconnect a glitch.",
+  "Follow the direction.",
   "Keep the lab alive.",
 ];
 type DemoAgent = { id: string; vote?: string; role?: Role; offline?: boolean };
-function DemoBoard({
-  agents,
-  onKill,
-}: {
-  agents: DemoAgent[];
-  onKill?: (id: string) => void;
-}) {
+function DemoBoard({ agents }: { agents: DemoAgent[] }) {
   const points = agents.map((agent, index) => ({
     ...agent,
     ...[
@@ -85,7 +79,7 @@ function DemoBoard({
           className={
             "tour-agent " +
             (p.offline ? "tour-offline " : "") +
-            (p.role === "ROGUE" ? "tour-rogue" : "")
+            (p.role === "GLITCH" ? "tour-glitch" : "")
           }
           style={{ left: `${p.x / 3}%`, top: p.y }}
         >
@@ -95,15 +89,13 @@ function DemoBoard({
           </strong>
           <Robot role={p.role} />
           <span className="tour-target">
-            {p.role || (p.vote ? `${p.id} → ${p.vote}` : "—")}
+            {p.role && p.vote && !p.offline
+              ? `${p.role} → ${p.vote}`
+              : p.role || (p.vote ? `${p.id} → ${p.vote}` : "—")}
           </span>
-          <button
-            aria-label={`Example: disconnect ${p.id}`}
-            disabled={!onKill || p.offline}
-            onClick={() => onKill?.(p.id)}
-          >
+          <span className="tour-switch" aria-hidden="true">
             ⏻
-          </button>
+          </span>
         </div>
       ))}
     </div>
@@ -120,10 +112,7 @@ export function RulesModal({
   mode?: Mode;
   onPlay?: () => void;
 }) {
-  const [step, setStep] = useState(0),
-    [chosen, setChosen] = useState<string | null>(null),
-    [direction, setDirection] = useState<"LEFTY" | "RIGHTY">("LEFTY"),
-    [offline, setOffline] = useState(false);
+  const [step, setStep] = useState(0);
   const content = useRef<HTMLDivElement>(null),
     title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -132,23 +121,10 @@ export function RulesModal({
   }, [step]);
   const examples: DemoAgent[] = ["X", "Y", "Z"].map((id) => ({
     id,
-    vote: chosen === "Y" ? undefined : "Y",
-    offline: chosen === id,
-    role: chosen === id ? (id === "Y" ? "NARCISSUS" : "ROGUE") : undefined,
+    vote: "Y",
+    offline: step === 2 && id === "X",
+    role: step === 2 && id === "X" ? "GLITCH" : undefined,
   }));
-  const directionState: PublicState = {
-    order: ["A", "B", "C"],
-    roster: [direction, "NARCISSUS", "ROGUE"],
-    revealed: offline ? { B: "NARCISSUS" } : {},
-    rounds: [{ alive: offline ? ["A", "C"] : ["A", "B", "C"], votes: {} }],
-  };
-  const target = permitted(
-    direction,
-    "A",
-    { A: direction, B: "NARCISSUS", C: "ROGUE" },
-    directionState,
-    0,
-  )[0];
   const next = () =>
     step < TITLES.length - 1
       ? setStep(step + 1)
@@ -206,18 +182,18 @@ export function RulesModal({
                 <circle cx="409" cy="125" r="4" fill="#ff4545" />
               </svg>
               <p>
-                The night shift was supposed to be quiet. Now rogue agents are
+                The night shift was supposed to be quiet. Now glitch agents are
                 inside the lab’s AI network, and the identity registry is
                 locked.
               </p>
               <p>
-                You’re the operator at the containment desk. Every non-rogue
-                follows a fixed voting rule. Rogues can imitate anyone.
+                You’re the operator at the containment desk. Every non-glitch
+                follows a fixed voting rule. Glitches can imitate anyone.
               </p>
               <div className="mission-order">
                 <span>YOUR ORDERS</span>
                 <strong>
-                  Read the votes. Find the rogues.
+                  Read the votes. Find the glitches.
                   <br />
                   Keep the rest of the lab alive.
                 </strong>
@@ -229,106 +205,55 @@ export function RulesModal({
               <div className="tour-roster">
                 <div>
                   <strong>
-                    ROGUE{" "}
-                    <b>×{2 - Number(chosen !== null && chosen !== "Y")}</b>
+                    GLITCH <b>×{step === 2 ? 1 : 2}</b>
                   </strong>
                   <span>Can vote for anyone.</span>
                 </div>
                 <div>
                   <strong>
-                    NARCISSUS <b>×{Number(chosen !== "Y")}</b>
+                    NARCISSUS <b>×1</b>
                   </strong>
                   <span>Always votes for itself.</span>
                 </div>
               </div>
-              <DemoBoard
-                agents={examples}
-                onKill={step === 2 && !chosen ? setChosen : undefined}
-              />
+              <DemoBoard agents={examples} />
               {step === 1 ? (
                 <p className="tour-caption">
                   Identities are hidden. Match votes to the role counts.
                 </p>
               ) : (
-                <div className="tour-caption" role="status">
-                  {chosen ? (
-                    chosen === "Y" ? (
-                      <>
-                        <strong className="danger">NON-ROGUE · −150</strong>
-                        <p>Only Y votes for itself. Try X or Z.</p>
-                        <button
-                          className="tour-retry"
-                          onClick={() => setChosen(null)}
-                        >
-                          TRY AGAIN
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <strong className="success">ROGUE · +100</strong>
-                        <p>
-                          X and Z can’t be NARCISSUS. Either is safe to
-                          disconnect.
-                        </p>
-                      </>
-                    )
-                  ) : (
-                    <p>
-                      Only Y votes for itself. Press a rogue’s red kill switch.
-                    </p>
-                  )}
+                <div className="tour-caption">
+                  <strong className="success">X · GLITCH · +100</strong>
+                  <p>
+                    Only Y votes for itself, so X and Z can’t be NARCISSUS.
+                    Pressing a glitch’s red kill switch disconnects it.
+                    Disconnecting Y would cost −150.
+                  </p>
                 </div>
               )}
             </>
           )}
           {step === 3 && (
             <>
-              <div
-                className="tour-options"
-                role="group"
-                aria-label="Example role"
-              >
-                {(["LEFTY", "RIGHTY"] as const).map((role) => (
-                  <button
-                    key={role}
-                    aria-pressed={direction === role}
-                    onClick={() => setDirection(role)}
-                  >
-                    {role} {role === "LEFTY" ? "↷" : "↶"}
-                  </button>
+              <div className="tour-figures">
+                {(
+                  [
+                    ["LEFTY ↷ · clockwise", "LEFTY", "B", false],
+                    ["RIGHTY ↶ · counterclockwise", "RIGHTY", "C", false],
+                    ["LEFTY · B offline, skipped", "LEFTY", "C", true],
+                  ] as const
+                ).map(([label, role, vote, offline]) => (
+                  <figure key={label}>
+                    <DemoBoard
+                      agents={[
+                        { id: "A", vote, role },
+                        { id: "B", offline },
+                        { id: "C" },
+                      ]}
+                    />
+                    <figcaption>{label}</figcaption>
+                  </figure>
                 ))}
-                <button
-                  aria-pressed={offline}
-                  onClick={() => setOffline(!offline)}
-                >
-                  {offline ? "RESTORE B" : "SHOW B OFFLINE"}
-                </button>
-              </div>
-              <DemoBoard
-                agents={[
-                  { id: "A", vote: target, role: direction },
-                  { id: "B", offline },
-                  { id: "C" },
-                ]}
-              />
-              <div className="tour-history">
-                <span>VOTING HISTORY</span>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>AGENT</th>
-                      <th>T1</th>
-                      {offline && <th>T2</th>}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th>A</th>
-                      <td>{direction === "LEFTY" ? "B" : "C"}</td>
-                      {offline && <td>C</td>}
-                    </tr>
-                  </tbody>
-                </table>
               </div>
               <p className="tour-caption">
                 Face the center: LEFTY goes clockwise, RIGHTY counterclockwise.
@@ -355,14 +280,14 @@ export function RulesModal({
               <div className="tour-success">
                 <span>✓</span>
                 <strong>PERFECT CONTAINMENT</strong>
-                <p>All rogues removed. No non-rogues lost.</p>
+                <p>All glitches removed. No non-glitches lost.</p>
               </div>
               <div className="tour-points">
                 <span>
-                  Rogue disconnected <b>+100</b>
+                  Glitch disconnected <b>+100</b>
                 </span>
                 <span>
-                  Non-rogue lost <b>−150</b>
+                  Non-glitch lost <b>−150</b>
                 </span>
                 <span>
                   System secured <b>+100</b>
@@ -372,7 +297,7 @@ export function RulesModal({
                 </span>
               </div>
               <p className="tour-caption">
-                Clear all rogues to advance. Losing the last non-rogue ends your
+                Clear all glitches to advance. Losing the last non-glitch ends your
                 run.
                 {mode === "arcade"
                   ? " Arcade gives you 120 seconds."

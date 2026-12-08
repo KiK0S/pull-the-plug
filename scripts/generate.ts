@@ -31,11 +31,11 @@ for (let difficulty = 1; difficulty <= 7; difficulty++) {
       report.rejected.unsolvable++;
       continue;
     }
-    const rogues = Object.values(s.roles).filter((r) => r === "ROGUE").length;
+    const glitches = Object.values(s.roles).filter((r) => r === "GLITCH").length;
     if (
       (difficulty === 1 && metadata.initialWorlds !== 1) ||
       (difficulty >= 4 && metadata.initialWorlds < 2) ||
-      (difficulty >= 5 && metadata.safeMoves === rogues) ||
+      (difficulty >= 5 && metadata.safeMoves === glitches) ||
       (difficulty >= 6 && metadata.historyEssentialStates === 0)
     ) {
       report.rejected.difficulty++;

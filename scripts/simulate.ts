@@ -23,12 +23,12 @@ for (const s of catalog as Scenario[])
       while (true) {
         const available =
           mode === "solver"
-            ? solve(state).rogue
+            ? solve(state).glitch
             : state.order.filter((id) => !state.revealed[id]);
         if (!available.length) throw Error(`No safe move: ${s.id}`);
         const id = available[Math.floor(rng() * available.length)],
           role = s.roles[id];
-        lost ||= role !== "ROGUE";
+        lost ||= role !== "GLITCH";
         const next = disconnect(s, state, id);
         result.score += moveScore(role, next.outcome === "won", !lost);
         state = next.state;

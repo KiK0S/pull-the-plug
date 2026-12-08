@@ -2,7 +2,7 @@
 
 # KILL SWITCH
 
-Everyone has a rule. Except the rogues. A browser arcade deduction game: infer hidden roles from votes and contain as many systems as possible in 120 seconds.
+Everyone has a rule. Except the glitches. A browser arcade deduction game: infer hidden roles from votes and contain as many systems as possible in 120 seconds.
 
 ## Run locally
 
@@ -36,23 +36,23 @@ The inspector is development-only terminal tooling. It prints candidate worlds, 
 
 ## Rules
 
-The role legend is visible on entry; the interactive tour is available through Rules. Arcade begins with three untimed practice boards: NARCISSUS + ROGUE, two HUNTERs + ROGUE, then RIGHTY + NARCISSUS + ROGUE. Mistakes can be retried. After the third board, Start 120-second run begins scored play at zero points. Practice does not award achievements or personal bests.
+The role legend is visible on entry; the interactive tour is available through Rules. Arcade begins with three untimed practice boards: NARCISSUS + GLITCH, two HUNTERs + GLITCH, then RIGHTY + NARCISSUS + GLITCH. Mistakes can be retried. After the third board, Start 120-second run begins scored play at zero points. Practice does not award achievements or personal bests.
 
 Agents sit in fixed clockwise identifier order. Directions are from each agent’s point of view, facing the center: LEFTY votes clockwise; RIGHTY votes counterclockwise. Offline agents are skipped. Every connected agent votes simultaneously; self-votes are legal. Roles remain fixed for a level.
 
-LEFTY and RIGHTY follow positional neighbors. NARCISSUS votes for itself. HUNTER targets any surviving rogue; TRAITOR targets any non-rogue, including itself. SWITCH votes left on odd turns and right on even turns. STUBBORN repeats its previous target while that target survives, otherwise choosing any survivor. ROGUE has no behavioral constraint.
+LEFTY and RIGHTY follow positional neighbors. NARCISSUS votes for itself. HUNTER targets any surviving glitch; TRAITOR targets any non-glitch, including itself. SWITCH votes left on odd turns and right on even turns. STUBBORN repeats its previous target while that target survives, otherwise choosing any survivor. GLITCH has no behavioral constraint.
 
-Only the player disconnects agents. Disconnecting all rogues wins a level. Disconnecting the last legitimate agent ends the session. A rogue earns 100 points, a legitimate casualty costs 150, completing a level earns 100, and perfect containment adds 200. Personal bests for standard and exploited sessions are separate.
+Only the player disconnects agents. Disconnecting all glitches wins a level. Disconnecting the last legitimate agent ends the session. A glitch earns 100 points, a legitimate casualty costs 150, completing a level earns 100, and perfect containment adds 200. Personal bests for standard and exploited sessions are separate.
 
 ## Engine and validation
 
-`src/engine/game.ts` contains pure rules, seeded observations, public state, transitions, scoring, and exhaustive candidate-world inference. The solver receives only public role counts, stable positions, observations, and revealed roles. It never uses the scenario seed or rogue policy. Constraints return permitted target sets; historical votes use their historical surviving arrangement.
+`src/engine/game.ts` contains pure rules, seeded observations, public state, transitions, scoring, and exhaustive candidate-world inference. The solver receives only public role counts, stable positions, observations, and revealed roles. It never uses the scenario seed or glitch policy. Constraints return permitted target sets; historical votes use their historical surviving arrangement.
 
-`src/engine/validator.ts` explores every provably safe choice. Accepted puzzles guarantee a perfect-containment path under their generated transitions, and every available safe branch can finish without guessing. This is **not** a guarantee against all legal future rogue behavior. Incorrect choices may create states with no provably safe move.
+`src/engine/validator.ts` explores every provably safe choice. Accepted puzzles guarantee a perfect-containment path under their generated transitions, and every available safe branch can finish without guessing. This is **not** a guarantee against all legal future glitch behavior. Incorrect choices may create states with no provably safe move.
 
 The offline generator rotates canonical signatures to filter equivalent initial role/vote arrangements. Catalog entries reproduce deterministic future votes from the seed and ordered disconnection history. Hidden data is distinct from public observations, but is inspectable in this client-only casual game. The fictional registry provides no real infrastructure authentication or security.
 
-Difficulty uses agent and rogue counts, initial ambiguity, sequential discovery, and historical information gain. Metadata records world counts, safe moves, forced decisions, perfect paths, depth, role overlap, entropy, reading complexity, random-perfect probability, and states in which history is essential to identify any safe move. Buckets six and seven require at least one such state. Weights in `DIFFICULTY_WEIGHTS` are configurable. These are proxies, not measurements of human effort. Dependency-based roles are not included.
+Difficulty uses agent and glitch counts, initial ambiguity, sequential discovery, and historical information gain. Metadata records world counts, safe moves, forced decisions, perfect paths, depth, role overlap, entropy, reading complexity, random-perfect probability, and states in which history is essential to identify any safe move. Buckets six and seven require at least one such state. Weights in `DIFFICULTY_WEIGHTS` are configurable. These are proxies, not measurements of human effort. Dependency-based roles are not included.
 
 ## Deployment
 
@@ -67,6 +67,6 @@ Persisted local data consists of recent puzzle IDs, achievements, and personal b
 
 ### Session modes
 
-Use the header selector before starting a run. Arcade lasts 120 seconds after untimed practice; Infinite has no deadline. End Run saves an untimed session and allows switching modes. Both end if a system loses its last non-rogue.
+Use the header selector before starting a run. Arcade lasts 120 seconds after untimed practice; Infinite has no deadline. End Run saves an untimed session and allows switching modes. Both end if a system loses its last non-glitch.
 
 Daily selects five scenarios, one from each difficulty bucket 1–5, using the UTC date and sorted catalog IDs. Every player on the same catalog version receives the same boards, independently of local play history. The date is fixed when the run starts. Only the first attempt on that browser counts; subsequent attempts are practice. Completed first attempts rank by score, then elapsed seconds, with normal and exploited records separated. There is no shared leaderboard; clearing browser storage resets local attempt tracking. Catalog changes may change Daily puzzles, so keep the catalog stable during a daily challenge.

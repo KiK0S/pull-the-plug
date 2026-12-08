@@ -25,12 +25,12 @@ for (const action of [...(process.argv[4] || ""), ""]) {
         revealed: state.revealed,
         candidates: result.worlds,
         possible: result.possible,
-        safe: result.rogue,
+        safe: result.glitch,
         actions: state.order
           .filter((id) => !state.revealed[id])
           .map((id) => ({
             id,
-            provable: result.rogue.includes(id),
+            provable: result.glitch.includes(id),
             outcome: disconnect(scenario, state, id).outcome,
           })),
       },

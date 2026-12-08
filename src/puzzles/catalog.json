@@ -5,7 +5,7 @@
     "difficulty": 1,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY"
     },
     "strategy": 6,
@@ -37,7 +37,7 @@
     "difficulty": 1,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS"
     },
     "strategy": 3,
@@ -69,7 +69,7 @@
     "difficulty": 1,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY"
     },
     "strategy": 4,
@@ -101,7 +101,7 @@
     "difficulty": 1,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS"
     },
     "strategy": 0,
@@ -132,7 +132,7 @@
     "seed": 100010,
     "difficulty": 1,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
       "C": "RIGHTY"
     },
@@ -165,7 +165,7 @@
     "difficulty": 1,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY"
     },
     "strategy": 0,
@@ -197,7 +197,7 @@
     "difficulty": 1,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY"
     },
     "strategy": 6,
@@ -228,7 +228,7 @@
     "seed": 100026,
     "difficulty": 1,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
       "C": "LEFTY"
     },
@@ -262,7 +262,7 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "NARCISSUS",
-      "C": "ROGUE"
+      "C": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -293,7 +293,7 @@
     "difficulty": 1,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY"
     },
     "strategy": 0,
@@ -326,7 +326,7 @@
     "roles": {
       "A": "RIGHTY",
       "B": "NARCISSUS",
-      "C": "ROGUE"
+      "C": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -357,7 +357,7 @@
     "difficulty": 1,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS"
     },
     "strategy": 3,
@@ -388,7 +388,7 @@
     "seed": 200004,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "NARCISSUS",
       "D": "RIGHTY"
@@ -423,7 +423,7 @@
     "roles": {
       "A": "RIGHTY",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY"
     },
     "strategy": 2,
@@ -456,7 +456,7 @@
     "roles": {
       "A": "HUNTER",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS"
     },
     "strategy": 1,
@@ -489,7 +489,7 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY"
     },
     "strategy": 2,
@@ -520,7 +520,7 @@
     "seed": 200014,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "HUNTER",
       "D": "LEFTY"
@@ -556,7 +556,7 @@
       "A": "HUNTER",
       "B": "HUNTER",
       "C": "RIGHTY",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -589,7 +589,7 @@
       "A": "HUNTER",
       "B": "HUNTER",
       "C": "NARCISSUS",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 5,
     "metadata": {
@@ -619,7 +619,7 @@
     "seed": 200026,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "LEFTY",
       "D": "LEFTY"
@@ -653,7 +653,7 @@
     "difficulty": 2,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "HUNTER",
       "D": "TRAITOR"
     },
@@ -685,7 +685,7 @@
     "seed": 200039,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "HUNTER",
       "D": "NARCISSUS"
@@ -721,7 +721,7 @@
       "A": "TRAITOR",
       "B": "NARCISSUS",
       "C": "RIGHTY",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -751,7 +751,7 @@
     "seed": 200043,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "RIGHTY",
       "D": "LEFTY"
@@ -786,7 +786,7 @@
     "roles": {
       "A": "HUNTER",
       "B": "TRAITOR",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "HUNTER"
     },
     "strategy": 5,
@@ -819,7 +819,7 @@
     "roles": {
       "A": "HUNTER",
       "B": "RIGHTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "HUNTER"
     },
     "strategy": 0,
@@ -850,7 +850,7 @@
     "seed": 200048,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "NARCISSUS",
       "D": "RIGHTY"
@@ -884,7 +884,7 @@
     "difficulty": 2,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "RIGHTY"
     },
@@ -918,7 +918,7 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "HUNTER"
     },
     "strategy": 4,
@@ -950,7 +950,7 @@
     "difficulty": 2,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "HUNTER",
       "D": "RIGHTY"
     },
@@ -983,7 +983,7 @@
     "difficulty": 2,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "RIGHTY"
     },
@@ -1017,7 +1017,7 @@
     "roles": {
       "A": "RIGHTY",
       "B": "HUNTER",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "HUNTER"
     },
     "strategy": 2,
@@ -1049,7 +1049,7 @@
     "difficulty": 2,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "RIGHTY"
     },
@@ -1084,7 +1084,7 @@
       "A": "TRAITOR",
       "B": "NARCISSUS",
       "C": "NARCISSUS",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 4,
     "metadata": {
@@ -1117,7 +1117,7 @@
       "A": "RIGHTY",
       "B": "HUNTER",
       "C": "LEFTY",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -1147,7 +1147,7 @@
     "seed": 200070,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
       "C": "RIGHTY",
       "D": "NARCISSUS"
@@ -1181,7 +1181,7 @@
     "difficulty": 2,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "TRAITOR",
       "D": "HUNTER"
     },
@@ -1214,7 +1214,7 @@
     "difficulty": 2,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "TRAITOR",
       "D": "HUNTER"
     },
@@ -1249,7 +1249,7 @@
       "A": "RIGHTY",
       "B": "HUNTER",
       "C": "HUNTER",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 5,
     "metadata": {
@@ -1279,7 +1279,7 @@
     "seed": 200081,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
       "C": "HUNTER",
       "D": "TRAITOR"
@@ -1313,7 +1313,7 @@
     "difficulty": 2,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY",
       "D": "HUNTER"
     },
@@ -1347,7 +1347,7 @@
     "roles": {
       "A": "RIGHTY",
       "B": "RIGHTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "TRAITOR"
     },
     "strategy": 3,
@@ -1378,7 +1378,7 @@
     "seed": 200096,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "TRAITOR",
       "C": "HUNTER",
       "D": "RIGHTY"
@@ -1414,7 +1414,7 @@
       "A": "RIGHTY",
       "B": "HUNTER",
       "C": "TRAITOR",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 4,
     "metadata": {
@@ -1446,7 +1446,7 @@
     "roles": {
       "A": "HUNTER",
       "B": "HUNTER",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "LEFTY"
     },
     "strategy": 0,
@@ -1477,7 +1477,7 @@
     "seed": 200105,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "RIGHTY",
       "D": "RIGHTY"
@@ -1513,7 +1513,7 @@
       "A": "HUNTER",
       "B": "HUNTER",
       "C": "LEFTY",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 4,
     "metadata": {
@@ -1545,7 +1545,7 @@
     "roles": {
       "A": "HUNTER",
       "B": "HUNTER",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS"
     },
     "strategy": 6,
@@ -1576,7 +1576,7 @@
     "seed": 200123,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "RIGHTY",
       "D": "LEFTY"
@@ -1612,7 +1612,7 @@
       "A": "HUNTER",
       "B": "HUNTER",
       "C": "TRAITOR",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 4,
     "metadata": {
@@ -1642,7 +1642,7 @@
     "seed": 200136,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "RIGHTY",
       "D": "HUNTER"
@@ -1677,7 +1677,7 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "HUNTER",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY"
     },
     "strategy": 0,
@@ -1709,7 +1709,7 @@
     "difficulty": 2,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "NARCISSUS"
     },
@@ -1742,7 +1742,7 @@
     "difficulty": 2,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "RIGHTY"
     },
@@ -1774,7 +1774,7 @@
     "seed": 200155,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "LEFTY",
       "D": "LEFTY"
@@ -1810,7 +1810,7 @@
       "A": "NARCISSUS",
       "B": "HUNTER",
       "C": "RIGHTY",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 4,
     "metadata": {
@@ -1840,7 +1840,7 @@
     "seed": 200168,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
       "C": "RIGHTY",
       "D": "LEFTY"
@@ -1876,7 +1876,7 @@
       "A": "HUNTER",
       "B": "RIGHTY",
       "C": "TRAITOR",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -1906,7 +1906,7 @@
     "seed": 200182,
     "difficulty": 2,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "NARCISSUS",
       "D": "HUNTER"
@@ -1941,7 +1941,7 @@
     "roles": {
       "A": "LEFTY",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "HUNTER"
     },
     "strategy": 3,
@@ -1973,7 +1973,7 @@
     "difficulty": 2,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "NARCISSUS"
     },
@@ -2008,7 +2008,7 @@
       "A": "RIGHTY",
       "B": "RIGHTY",
       "C": "HUNTER",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -2038,8 +2038,8 @@
     "seed": 300002,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "LEFTY",
       "D": "LEFTY"
     },
@@ -2074,8 +2074,8 @@
     "difficulty": 3,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "RIGHTY",
       "E": "NARCISSUS"
     },
@@ -2110,8 +2110,8 @@
     "difficulty": 3,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "LEFTY",
       "E": "RIGHTY"
     },
@@ -2148,9 +2148,9 @@
     "difficulty": 3,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 4,
     "metadata": {
@@ -2185,9 +2185,9 @@
     "difficulty": 3,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -2219,8 +2219,8 @@
     "seed": 300020,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "RIGHTY"
     },
@@ -2255,9 +2255,9 @@
     "difficulty": 3,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS"
     },
     "strategy": 1,
@@ -2294,8 +2294,8 @@
     "roles": {
       "A": "TRAITOR",
       "B": "TRAITOR",
-      "C": "ROGUE",
-      "D": "ROGUE"
+      "C": "GLITCH",
+      "D": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -2329,10 +2329,10 @@
     "seed": 300028,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "RIGHTY",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -2366,8 +2366,8 @@
     "seed": 300040,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "HUNTER",
       "D": "LEFTY"
     },
@@ -2403,8 +2403,8 @@
     "seed": 300044,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "HUNTER",
       "D": "LEFTY"
     },
@@ -2440,8 +2440,8 @@
     "roles": {
       "A": "TRAITOR",
       "B": "NARCISSUS",
-      "C": "ROGUE",
-      "D": "ROGUE"
+      "C": "GLITCH",
+      "D": "GLITCH"
     },
     "strategy": 4,
     "metadata": {
@@ -2475,8 +2475,8 @@
     "seed": 300057,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "NARCISSUS",
       "E": "HUNTER"
@@ -2513,9 +2513,9 @@
     "seed": 300062,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY"
     },
     "strategy": 0,
@@ -2550,11 +2550,11 @@
     "seed": 300063,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "NARCISSUS",
       "D": "HUNTER",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -2587,8 +2587,8 @@
     "difficulty": 3,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "HUNTER"
     },
     "strategy": 2,
@@ -2621,8 +2621,8 @@
     "seed": 300068,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "LEFTY"
     },
@@ -2659,8 +2659,8 @@
       "A": "NARCISSUS",
       "B": "NARCISSUS",
       "C": "HUNTER",
-      "D": "ROGUE",
-      "E": "ROGUE"
+      "D": "GLITCH",
+      "E": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -2695,10 +2695,10 @@
     "difficulty": 3,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "RIGHTY",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 4,
     "metadata": {
@@ -2732,10 +2732,10 @@
     "seed": 300078,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "TRAITOR",
       "C": "NARCISSUS",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -2769,9 +2769,9 @@
     "roles": {
       "A": "HUNTER",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "HUNTER",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -2806,8 +2806,8 @@
       "A": "RIGHTY",
       "B": "LEFTY",
       "C": "LEFTY",
-      "D": "ROGUE",
-      "E": "ROGUE"
+      "D": "GLITCH",
+      "E": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -2841,8 +2841,8 @@
     "seed": 300089,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "NARCISSUS",
       "E": "NARCISSUS"
@@ -2881,8 +2881,8 @@
     "roles": {
       "A": "TRAITOR",
       "B": "HUNTER",
-      "C": "ROGUE",
-      "D": "ROGUE"
+      "C": "GLITCH",
+      "D": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -2914,9 +2914,9 @@
     "seed": 300094,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "TRAITOR"
     },
     "strategy": 4,
@@ -2954,8 +2954,8 @@
       "A": "RIGHTY",
       "B": "RIGHTY",
       "C": "LEFTY",
-      "D": "ROGUE",
-      "E": "ROGUE"
+      "D": "GLITCH",
+      "E": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -2989,10 +2989,10 @@
     "seed": 300103,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "LEFTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS"
     },
     "strategy": 6,
@@ -3025,9 +3025,9 @@
     "seed": 300104,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "TRAITOR",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "TRAITOR"
     },
     "strategy": 0,
@@ -3064,8 +3064,8 @@
     "roles": {
       "A": "LEFTY",
       "B": "NARCISSUS",
-      "C": "ROGUE",
-      "D": "ROGUE"
+      "C": "GLITCH",
+      "D": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -3097,9 +3097,9 @@
     "seed": 300107,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY",
       "E": "NARCISSUS"
     },
@@ -3133,8 +3133,8 @@
     "seed": 300113,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "LEFTY",
       "D": "HUNTER",
       "E": "HUNTER"
@@ -3172,9 +3172,9 @@
     "difficulty": 3,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -3206,8 +3206,8 @@
     "seed": 300120,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "LEFTY"
     },
@@ -3241,8 +3241,8 @@
     "seed": 300124,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "LEFTY",
       "D": "NARCISSUS"
     },
@@ -3276,10 +3276,10 @@
     "seed": 300128,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "RIGHTY",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -3313,9 +3313,9 @@
     "seed": 300129,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "LEFTY",
       "E": "TRAITOR"
     },
@@ -3353,9 +3353,9 @@
     "roles": {
       "A": "RIGHTY",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "TRAITOR",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -3388,8 +3388,8 @@
     "difficulty": 3,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "RIGHTY"
     },
     "strategy": 2,
@@ -3423,9 +3423,9 @@
     "difficulty": 3,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "LEFTY"
     },
     "strategy": 3,
@@ -3460,9 +3460,9 @@
     "seed": 300142,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY"
     },
     "strategy": 3,
@@ -3497,9 +3497,9 @@
     "roles": {
       "A": "TRAITOR",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 4,
     "metadata": {
@@ -3534,9 +3534,9 @@
     "difficulty": 3,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -3568,10 +3568,10 @@
     "seed": 300150,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "TRAITOR",
-      "D": "ROGUE"
+      "D": "GLITCH"
     },
     "strategy": 4,
     "metadata": {
@@ -3605,8 +3605,8 @@
     "seed": 300152,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "NARCISSUS"
     },
@@ -3640,9 +3640,9 @@
     "seed": 300153,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY",
       "E": "LEFTY"
     },
@@ -3676,10 +3676,10 @@
     "seed": 300159,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "RIGHTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "LEFTY"
     },
     "strategy": 6,
@@ -3713,8 +3713,8 @@
     "difficulty": 3,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "LEFTY",
       "E": "NARCISSUS"
     },
@@ -3748,8 +3748,8 @@
     "seed": 300162,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "HUNTER",
       "D": "TRAITOR"
     },
@@ -3783,10 +3783,10 @@
     "seed": 300163,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "LEFTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS"
     },
     "strategy": 3,
@@ -3819,9 +3819,9 @@
     "seed": 300164,
     "difficulty": 3,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS"
     },
     "strategy": 4,
@@ -3856,10 +3856,10 @@
     "seed": 400001,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "LEFTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS"
     },
     "strategy": 0,
@@ -3892,11 +3892,11 @@
     "seed": 400004,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "HUNTER",
       "D": "LEFTY",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -3931,8 +3931,8 @@
       "A": "NARCISSUS",
       "B": "NARCISSUS",
       "C": "HUNTER",
-      "D": "ROGUE",
-      "E": "ROGUE"
+      "D": "GLITCH",
+      "E": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -3965,10 +3965,10 @@
     "difficulty": 4,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "NARCISSUS",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -4001,8 +4001,8 @@
     "difficulty": 4,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "NARCISSUS",
       "E": "HUNTER"
     },
@@ -4037,10 +4037,10 @@
     "difficulty": 4,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "HUNTER",
       "D": "LEFTY",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -4073,8 +4073,8 @@
     "difficulty": 4,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "NARCISSUS",
       "E": "NARCISSUS"
     },
@@ -4108,11 +4108,11 @@
     "seed": 400070,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "HUNTER",
       "D": "RIGHTY",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -4144,10 +4144,10 @@
     "seed": 400071,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
       "C": "RIGHTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "RIGHTY"
     },
     "strategy": 0,
@@ -4180,8 +4180,8 @@
     "seed": 400072,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "LEFTY",
       "D": "NARCISSUS",
       "E": "NARCISSUS"
@@ -4216,10 +4216,10 @@
     "seed": 400078,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "LEFTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "RIGHTY"
     },
     "strategy": 0,
@@ -4257,8 +4257,8 @@
       "A": "RIGHTY",
       "B": "LEFTY",
       "C": "TRAITOR",
-      "D": "ROGUE",
-      "E": "ROGUE"
+      "D": "GLITCH",
+      "E": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -4290,9 +4290,9 @@
     "seed": 400107,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "TRAITOR",
       "E": "RIGHTY"
     },
@@ -4328,9 +4328,9 @@
     "roles": {
       "A": "RIGHTY",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -4363,9 +4363,9 @@
     "difficulty": 4,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "RIGHTY"
     },
     "strategy": 0,
@@ -4400,9 +4400,9 @@
     "roles": {
       "A": "HUNTER",
       "B": "HUNTER",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "LEFTY",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -4435,9 +4435,9 @@
     "difficulty": 4,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "HUNTER",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS"
     },
     "strategy": 1,
@@ -4470,11 +4470,11 @@
     "seed": 400155,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "RIGHTY",
       "D": "NARCISSUS",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -4507,10 +4507,10 @@
     "difficulty": 4,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "HUNTER",
       "D": "TRAITOR",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -4544,8 +4544,8 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "LEFTY",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "TRAITOR"
     },
     "strategy": 0,
@@ -4578,9 +4578,9 @@
     "seed": 400198,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS",
       "E": "NARCISSUS"
     },
@@ -4614,10 +4614,10 @@
     "seed": 400203,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "NARCISSUS",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS"
     },
     "strategy": 6,
@@ -4653,8 +4653,8 @@
       "A": "LEFTY",
       "B": "LEFTY",
       "C": "RIGHTY",
-      "D": "ROGUE",
-      "E": "ROGUE"
+      "D": "GLITCH",
+      "E": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -4686,10 +4686,10 @@
     "seed": 400207,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
       "C": "RIGHTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS"
     },
     "strategy": 3,
@@ -4723,10 +4723,10 @@
     "difficulty": 4,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY",
       "D": "RIGHTY",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -4759,10 +4759,10 @@
     "difficulty": 4,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "RIGHTY",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -4795,8 +4795,8 @@
     "difficulty": 4,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "TRAITOR",
       "E": "HUNTER"
     },
@@ -4830,11 +4830,11 @@
     "seed": 400225,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "RIGHTY",
       "D": "TRAITOR",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -4867,9 +4867,9 @@
     "difficulty": 4,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "HUNTER"
     },
     "strategy": 3,
@@ -4903,10 +4903,10 @@
     "difficulty": 4,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "TRAITOR",
       "D": "NARCISSUS",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 4,
     "metadata": {
@@ -4941,9 +4941,9 @@
     "difficulty": 4,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS"
     },
     "strategy": 1,
@@ -4978,8 +4978,8 @@
     "roles": {
       "A": "RIGHTY",
       "B": "NARCISSUS",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "NARCISSUS"
     },
     "strategy": 1,
@@ -5014,9 +5014,9 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "RIGHTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -5049,9 +5049,9 @@
     "difficulty": 4,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "HUNTER"
     },
     "strategy": 0,
@@ -5086,9 +5086,9 @@
     "roles": {
       "A": "HUNTER",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -5121,10 +5121,10 @@
     "difficulty": 4,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "HUNTER",
       "D": "LEFTY",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -5157,9 +5157,9 @@
     "difficulty": 4,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "TRAITOR",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "RIGHTY"
     },
     "strategy": 1,
@@ -5193,8 +5193,8 @@
     "difficulty": 4,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "TRAITOR"
     },
@@ -5228,11 +5228,11 @@
     "seed": 400274,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "LEFTY",
       "D": "LEFTY",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -5265,8 +5265,8 @@
     "difficulty": 4,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "LEFTY"
     },
@@ -5301,10 +5301,10 @@
     "difficulty": 4,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "HUNTER",
       "D": "RIGHTY",
-      "E": "ROGUE"
+      "E": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -5337,9 +5337,9 @@
     "difficulty": 4,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "TRAITOR",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "HUNTER"
     },
     "strategy": 2,
@@ -5373,9 +5373,9 @@
     "difficulty": 4,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "TRAITOR",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "TRAITOR"
     },
     "strategy": 0,
@@ -5409,8 +5409,8 @@
     "difficulty": 4,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "LEFTY",
       "E": "RIGHTY"
     },
@@ -5446,8 +5446,8 @@
     "roles": {
       "A": "HUNTER",
       "B": "HUNTER",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "NARCISSUS"
     },
     "strategy": 6,
@@ -5480,9 +5480,9 @@
     "seed": 400303,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "TRAITOR",
       "E": "RIGHTY"
     },
@@ -5516,10 +5516,10 @@
     "seed": 400318,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "RIGHTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS"
     },
     "strategy": 2,
@@ -5552,8 +5552,8 @@
     "seed": 400319,
     "difficulty": 4,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "LEFTY",
       "D": "RIGHTY",
       "E": "LEFTY"
@@ -5590,8 +5590,8 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "NARCISSUS",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "RIGHTY"
     },
     "strategy": 2,
@@ -5625,9 +5625,9 @@
     "difficulty": 4,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "HUNTER"
     },
     "strategy": 0,
@@ -5663,9 +5663,9 @@
       "A": "RIGHTY",
       "B": "NARCISSUS",
       "C": "RIGHTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "RIGHTY",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -5699,10 +5699,10 @@
     "roles": {
       "A": "SWITCH",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "SWITCH",
       "E": "SWITCH",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -5737,9 +5737,9 @@
       "A": "RIGHTY",
       "B": "LEFTY",
       "C": "HUNTER",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "HUNTER",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -5775,8 +5775,8 @@
       "B": "SWITCH",
       "C": "LEFTY",
       "D": "SWITCH",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -5808,10 +5808,10 @@
     "seed": 500037,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "LEFTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "LEFTY",
       "F": "TRAITOR"
     },
@@ -5847,10 +5847,10 @@
     "roles": {
       "A": "HUNTER",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS",
       "E": "SWITCH",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -5884,8 +5884,8 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "NARCISSUS",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "RIGHTY",
       "F": "NARCISSUS"
     },
@@ -5920,8 +5920,8 @@
     "difficulty": 5,
     "roles": {
       "A": "STUBBORN",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "HUNTER",
       "F": "NARCISSUS"
@@ -5957,10 +5957,10 @@
     "difficulty": 5,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "TRAITOR",
       "D": "HUNTER",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "RIGHTY"
     },
     "strategy": 2,
@@ -5996,8 +5996,8 @@
       "A": "SWITCH",
       "B": "HUNTER",
       "C": "RIGHTY",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "NARCISSUS"
     },
     "strategy": 3,
@@ -6031,10 +6031,10 @@
     "difficulty": 5,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY",
       "D": "TRAITOR",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "RIGHTY"
     },
     "strategy": 1,
@@ -6067,10 +6067,10 @@
     "seed": 500131,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "HUNTER",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "LEFTY",
       "F": "TRAITOR"
     },
@@ -6106,10 +6106,10 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "STUBBORN",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS",
       "E": "HUNTER",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 5,
     "metadata": {
@@ -6142,10 +6142,10 @@
     "difficulty": 5,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "SWITCH",
       "D": "TRAITOR",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "SWITCH"
     },
     "strategy": 6,
@@ -6178,10 +6178,10 @@
     "seed": 500150,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "TRAITOR",
       "C": "HUNTER",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "RIGHTY",
       "F": "TRAITOR"
     },
@@ -6218,8 +6218,8 @@
       "A": "HUNTER",
       "B": "RIGHTY",
       "C": "HUNTER",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "SWITCH"
     },
     "strategy": 1,
@@ -6252,9 +6252,9 @@
     "seed": 500162,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "NARCISSUS",
       "F": "HUNTER"
@@ -6290,11 +6290,11 @@
     "difficulty": 5,
     "roles": {
       "A": "SWITCH",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "SWITCH",
       "E": "HUNTER",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -6326,10 +6326,10 @@
     "seed": 500177,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "NARCISSUS",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "RIGHTY",
       "F": "HUNTER"
     },
@@ -6363,11 +6363,11 @@
     "seed": 500188,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "SWITCH",
       "D": "SWITCH",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "LEFTY"
     },
     "strategy": 3,
@@ -6400,8 +6400,8 @@
     "seed": 500207,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "TRAITOR",
       "E": "RIGHTY",
@@ -6440,8 +6440,8 @@
       "A": "LEFTY",
       "B": "LEFTY",
       "C": "HUNTER",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "HUNTER"
     },
     "strategy": 2,
@@ -6475,10 +6475,10 @@
     "difficulty": 5,
     "roles": {
       "A": "SWITCH",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "HUNTER",
       "D": "SWITCH",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "RIGHTY"
     },
     "strategy": 1,
@@ -6513,10 +6513,10 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "SWITCH",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "HUNTER",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -6548,12 +6548,12 @@
     "seed": 500229,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "HUNTER",
       "D": "STUBBORN",
       "E": "SWITCH",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -6586,11 +6586,11 @@
     "difficulty": 5,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "LEFTY",
       "E": "HUNTER",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -6626,8 +6626,8 @@
       "B": "RIGHTY",
       "C": "SWITCH",
       "D": "NARCISSUS",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -6662,9 +6662,9 @@
       "A": "LEFTY",
       "B": "HUNTER",
       "C": "RIGHTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "HUNTER",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -6696,9 +6696,9 @@
     "seed": 500303,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "STUBBORN",
       "F": "HUNTER"
@@ -6735,8 +6735,8 @@
     "roles": {
       "A": "RIGHTY",
       "B": "TRAITOR",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "NARCISSUS",
       "F": "RIGHTY"
     },
@@ -6770,12 +6770,12 @@
     "seed": 500324,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "RIGHTY",
       "D": "RIGHTY",
       "E": "RIGHTY",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -6808,8 +6808,8 @@
     "difficulty": 5,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "RIGHTY",
       "E": "HUNTER",
       "F": "HUNTER"
@@ -6844,11 +6844,11 @@
     "seed": 500356,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "STUBBORN",
       "D": "HUNTER",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "NARCISSUS"
     },
     "strategy": 3,
@@ -6881,9 +6881,9 @@
     "seed": 500363,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "TRAITOR",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "SWITCH",
       "F": "SWITCH"
@@ -6920,8 +6920,8 @@
     "roles": {
       "A": "HUNTER",
       "B": "RIGHTY",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "SWITCH",
       "F": "NARCISSUS"
     },
@@ -6955,9 +6955,9 @@
     "seed": 500369,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "LEFTY",
       "E": "NARCISSUS",
       "F": "HUNTER"
@@ -6994,8 +6994,8 @@
     "roles": {
       "A": "LEFTY",
       "B": "STUBBORN",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "HUNTER",
       "F": "LEFTY"
     },
@@ -7030,11 +7030,11 @@
     "difficulty": 5,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY",
       "D": "LEFTY",
       "E": "NARCISSUS",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -7070,8 +7070,8 @@
       "B": "LEFTY",
       "C": "HUNTER",
       "D": "SWITCH",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -7104,11 +7104,11 @@
     "difficulty": 5,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "HUNTER",
       "E": "SWITCH",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -7140,9 +7140,9 @@
     "seed": 500447,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY",
       "E": "SWITCH",
       "F": "TRAITOR"
@@ -7180,9 +7180,9 @@
       "A": "SWITCH",
       "B": "SWITCH",
       "C": "SWITCH",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -7215,8 +7215,8 @@
     "difficulty": 5,
     "roles": {
       "A": "SWITCH",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "LEFTY",
       "F": "SWITCH"
@@ -7255,8 +7255,8 @@
       "B": "RIGHTY",
       "C": "RIGHTY",
       "D": "SWITCH",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -7288,8 +7288,8 @@
     "seed": 500472,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "SWITCH",
       "E": "HUNTER",
@@ -7325,8 +7325,8 @@
     "seed": 500485,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "HUNTER",
       "D": "RIGHTY",
       "E": "HUNTER",
@@ -7362,9 +7362,9 @@
     "seed": 500486,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS",
       "E": "RIGHTY",
       "F": "RIGHTY"
@@ -7399,9 +7399,9 @@
     "seed": 500492,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "NARCISSUS",
       "F": "LEFTY"
@@ -7437,8 +7437,8 @@
     "difficulty": 5,
     "roles": {
       "A": "SWITCH",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "NARCISSUS",
       "E": "LEFTY",
       "F": "SWITCH"
@@ -7473,10 +7473,10 @@
     "seed": 500500,
     "difficulty": 5,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "TRAITOR",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS",
       "F": "HUNTER"
     },
@@ -7511,10 +7511,10 @@
     "difficulty": 6,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "HUNTER"
     },
     "strategy": 2,
@@ -7551,11 +7551,11 @@
     "seed": 600013,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "LEFTY",
       "D": "NARCISSUS",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "HUNTER"
     },
     "strategy": 1,
@@ -7590,11 +7590,11 @@
     "seed": 600015,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "LEFTY",
       "D": "TRAITOR",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "RIGHTY"
     },
     "strategy": 3,
@@ -7638,8 +7638,8 @@
     "difficulty": 6,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "SWITCH",
       "F": "SWITCH"
@@ -7676,9 +7676,9 @@
     "roles": {
       "A": "SWITCH",
       "B": "NARCISSUS",
-      "C": "ROGUE",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "RIGHTY"
     },
     "strategy": 0,
@@ -7717,9 +7717,9 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "LEFTY",
-      "C": "ROGUE",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "RIGHTY"
     },
     "strategy": 1,
@@ -7758,10 +7758,10 @@
     "roles": {
       "A": "TRAITOR",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "TRAITOR",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -7793,11 +7793,11 @@
     "seed": 600081,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "SWITCH",
       "C": "NARCISSUS",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "NARCISSUS"
     },
     "strategy": 6,
@@ -7835,11 +7835,11 @@
     "difficulty": 6,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "RIGHTY",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -7875,12 +7875,12 @@
     "seed": 600095,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS",
       "E": "LEFTY",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -7918,10 +7918,10 @@
     "roles": {
       "A": "LEFTY",
       "B": "NARCISSUS",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "HUNTER",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -7964,10 +7964,10 @@
     "difficulty": 6,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "SWITCH"
     },
     "strategy": 2,
@@ -8005,11 +8005,11 @@
     "difficulty": 6,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "RIGHTY",
       "E": "SWITCH",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -8043,12 +8043,12 @@
     "seed": 600179,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "TRAITOR",
       "C": "SWITCH",
       "D": "SWITCH",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -8082,10 +8082,10 @@
     "seed": 600187,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "NARCISSUS",
       "F": "SWITCH"
     },
@@ -8124,9 +8124,9 @@
       "A": "NARCISSUS",
       "B": "LEFTY",
       "C": "SWITCH",
-      "D": "ROGUE",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "D": "GLITCH",
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -8164,10 +8164,10 @@
     "roles": {
       "A": "HUNTER",
       "B": "HUNTER",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "STUBBORN",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -8203,10 +8203,10 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "NARCISSUS",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "TRAITOR",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -8242,10 +8242,10 @@
     "seed": 600243,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "TRAITOR",
       "F": "RIGHTY"
     },
@@ -8283,10 +8283,10 @@
     "seed": 600281,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "RIGHTY",
       "F": "TRAITOR"
     },
@@ -8332,10 +8332,10 @@
     "roles": {
       "A": "LEFTY",
       "B": "RIGHTY",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "SWITCH",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -8378,11 +8378,11 @@
     "difficulty": 6,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "SWITCH",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -8418,10 +8418,10 @@
     "seed": 600337,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "RIGHTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS",
       "F": "SWITCH"
     },
@@ -8459,11 +8459,11 @@
     "seed": 600343,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "NARCISSUS"
     },
     "strategy": 2,
@@ -8500,12 +8500,12 @@
     "seed": 600365,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "LEFTY",
       "D": "LEFTY",
       "E": "NARCISSUS",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -8547,11 +8547,11 @@
     "seed": 600377,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
       "C": "HUNTER",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "RIGHTY"
     },
     "strategy": 1,
@@ -8587,11 +8587,11 @@
     "difficulty": 6,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "SWITCH",
       "E": "RIGHTY",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -8627,11 +8627,11 @@
     "seed": 600421,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "LEFTY"
     },
     "strategy": 3,
@@ -8668,12 +8668,12 @@
     "seed": 600427,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "NARCISSUS",
       "E": "SWITCH",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -8715,10 +8715,10 @@
     "seed": 600453,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "LEFTY",
       "F": "RIGHTY"
     },
@@ -8762,11 +8762,11 @@
     "seed": 600477,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "NARCISSUS"
     },
     "strategy": 3,
@@ -8810,11 +8810,11 @@
     "difficulty": 6,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "SWITCH",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -8851,11 +8851,11 @@
     "difficulty": 6,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "SWITCH",
       "D": "RIGHTY",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -8892,11 +8892,11 @@
     "difficulty": 6,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "LEFTY",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -8930,11 +8930,11 @@
     "seed": 600511,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "NARCISSUS",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "RIGHTY"
     },
     "strategy": 2,
@@ -8977,12 +8977,12 @@
     "seed": 600543,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "TRAITOR",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "SWITCH",
       "E": "TRAITOR",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -9024,9 +9024,9 @@
     "roles": {
       "A": "SWITCH",
       "B": "LEFTY",
-      "C": "ROGUE",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "RIGHTY"
     },
     "strategy": 3,
@@ -9069,11 +9069,11 @@
     "seed": 600553,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "HUNTER",
       "C": "RIGHTY",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "NARCISSUS"
     },
     "strategy": 2,
@@ -9108,12 +9108,12 @@
     "seed": 600557,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "LEFTY",
       "D": "TRAITOR",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -9148,10 +9148,10 @@
     "difficulty": 6,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "SWITCH",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "TRAITOR"
     },
     "strategy": 3,
@@ -9195,9 +9195,9 @@
     "difficulty": 6,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS",
       "F": "LEFTY"
     },
@@ -9232,10 +9232,10 @@
     "difficulty": 6,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "LEFTY",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "TRAITOR"
     },
     "strategy": 0,
@@ -9274,10 +9274,10 @@
     "roles": {
       "A": "HUNTER",
       "B": "LEFTY",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "TRAITOR",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -9315,10 +9315,10 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "SWITCH",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -9355,10 +9355,10 @@
     "difficulty": 6,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "RIGHTY",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "LEFTY"
     },
     "strategy": 0,
@@ -9401,9 +9401,9 @@
     "roles": {
       "A": "RIGHTY",
       "B": "LEFTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "LEFTY",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "SWITCH"
     },
     "strategy": 2,
@@ -9437,10 +9437,10 @@
     "difficulty": 6,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "HUNTER",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "TRAITOR"
     },
     "strategy": 3,
@@ -9477,9 +9477,9 @@
     "seed": 600733,
     "difficulty": 6,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "LEFTY",
       "E": "LEFTY",
       "F": "HUNTER"
@@ -9522,10 +9522,10 @@
     "roles": {
       "A": "SWITCH",
       "B": "TRAITOR",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "RIGHTY",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -9568,11 +9568,11 @@
     "difficulty": 6,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -9616,11 +9616,11 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "SWITCH",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "HUNTER",
       "F": "RIGHTY",
-      "G": "ROGUE"
+      "G": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -9656,9 +9656,9 @@
     "seed": 700035,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "TRAITOR",
       "E": "SWITCH",
       "F": "LEFTY"
@@ -9704,9 +9704,9 @@
       "A": "RIGHTY",
       "B": "HUNTER",
       "C": "TRAITOR",
-      "D": "ROGUE",
-      "E": "ROGUE",
-      "F": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
+      "F": "GLITCH",
       "G": "RIGHTY",
       "H": "LEFTY"
     },
@@ -9744,11 +9744,11 @@
     "seed": 700101,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "NARCISSUS",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "LEFTY"
     },
     "strategy": 3,
@@ -9791,10 +9791,10 @@
     "seed": 700113,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "SWITCH",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "SWITCH",
       "F": "TRAITOR"
     },
@@ -9838,9 +9838,9 @@
     "seed": 700161,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "RIGHTY",
       "E": "NARCISSUS",
       "F": "NARCISSUS"
@@ -9885,9 +9885,9 @@
     "seed": 700178,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "SWITCH",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS",
       "E": "LEFTY",
       "F": "TRAITOR",
@@ -9925,10 +9925,10 @@
     "difficulty": 7,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "LEFTY"
     },
     "strategy": 0,
@@ -9972,12 +9972,12 @@
     "difficulty": 7,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "SWITCH",
       "E": "SWITCH",
-      "F": "ROGUE",
-      "G": "ROGUE"
+      "F": "GLITCH",
+      "G": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -10017,12 +10017,12 @@
     "roles": {
       "A": "SWITCH",
       "B": "HUNTER",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "SWITCH",
       "E": "LEFTY",
       "F": "LEFTY",
-      "G": "ROGUE",
-      "H": "ROGUE"
+      "G": "GLITCH",
+      "H": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -10065,12 +10065,12 @@
     "difficulty": 7,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "LEFTY",
       "E": "NARCISSUS",
       "F": "SWITCH",
-      "G": "ROGUE"
+      "G": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -10106,13 +10106,13 @@
     "seed": 700279,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "RIGHTY",
       "D": "LEFTY",
       "E": "LEFTY",
-      "F": "ROGUE",
-      "G": "ROGUE"
+      "F": "GLITCH",
+      "G": "GLITCH"
     },
     "strategy": 6,
     "metadata": {
@@ -10149,11 +10149,11 @@
       "A": "TRAITOR",
       "B": "LEFTY",
       "C": "LEFTY",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "SWITCH",
       "G": "SWITCH",
-      "H": "ROGUE"
+      "H": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -10195,12 +10195,12 @@
     "seed": 700297,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "SWITCH",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS",
       "E": "HUNTER",
-      "F": "ROGUE",
+      "F": "GLITCH",
       "G": "LEFTY"
     },
     "strategy": 3,
@@ -10249,8 +10249,8 @@
       "D": "LEFTY",
       "E": "HUNTER",
       "F": "HUNTER",
-      "G": "ROGUE",
-      "H": "ROGUE"
+      "G": "GLITCH",
+      "H": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -10282,14 +10282,14 @@
     "seed": 700427,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "LEFTY",
       "C": "HUNTER",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "LEFTY",
       "F": "SWITCH",
       "G": "RIGHTY",
-      "H": "ROGUE"
+      "H": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -10324,9 +10324,9 @@
     "difficulty": 7,
     "roles": {
       "A": "SWITCH",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "SWITCH",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "RIGHTY",
       "F": "HUNTER"
     },
@@ -10360,10 +10360,10 @@
     "seed": 700520,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "STUBBORN",
       "C": "SWITCH",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "HUNTER",
       "F": "TRAITOR",
       "G": "SWITCH",
@@ -10400,13 +10400,13 @@
     "difficulty": 7,
     "roles": {
       "A": "LEFTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "RIGHTY",
       "E": "RIGHTY",
       "F": "RIGHTY",
       "G": "NARCISSUS",
-      "H": "ROGUE"
+      "H": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -10440,10 +10440,10 @@
     "roles": {
       "A": "NARCISSUS",
       "B": "RIGHTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -10485,12 +10485,12 @@
     "seed": 700575,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "SWITCH",
       "C": "SWITCH",
       "D": "NARCISSUS",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 1,
     "metadata": {
@@ -10530,8 +10530,8 @@
     "seed": 700576,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "SWITCH",
       "D": "SWITCH",
       "E": "NARCISSUS",
@@ -10569,10 +10569,10 @@
     "difficulty": 7,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "SWITCH",
       "G": "NARCISSUS",
       "H": "LEFTY"
@@ -10617,14 +10617,14 @@
     "seed": 700625,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "SWITCH",
       "C": "TRAITOR",
       "D": "RIGHTY",
       "E": "NARCISSUS",
-      "F": "ROGUE",
+      "F": "GLITCH",
       "G": "LEFTY",
-      "H": "ROGUE"
+      "H": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -10660,11 +10660,11 @@
     "seed": 700629,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "LEFTY",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "RIGHTY"
     },
     "strategy": 6,
@@ -10702,11 +10702,11 @@
     "difficulty": 7,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "SWITCH",
-      "F": "ROGUE",
+      "F": "GLITCH",
       "G": "NARCISSUS"
     },
     "strategy": 0,
@@ -10742,11 +10742,11 @@
     "difficulty": 7,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "TRAITOR",
       "D": "LEFTY",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -10783,9 +10783,9 @@
     "difficulty": 7,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "NARCISSUS",
       "F": "NARCISSUS",
       "G": "NARCISSUS",
@@ -10832,11 +10832,11 @@
     "difficulty": 7,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "LEFTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "SWITCH",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -10874,14 +10874,14 @@
     "seed": 700751,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "TRAITOR",
       "E": "NARCISSUS",
       "F": "TRAITOR",
       "G": "RIGHTY",
-      "H": "ROGUE"
+      "H": "GLITCH"
     },
     "strategy": 2,
     "metadata": {
@@ -10923,10 +10923,10 @@
     "seed": 700777,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "LEFTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "RIGHTY",
       "F": "SWITCH",
       "G": "HUNTER"
@@ -10967,9 +10967,9 @@
     "roles": {
       "A": "RIGHTY",
       "B": "NARCISSUS",
-      "C": "ROGUE",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "C": "GLITCH",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "TRAITOR"
     },
     "strategy": 2,
@@ -11006,11 +11006,11 @@
     "seed": 700791,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "RIGHTY",
       "C": "NARCISSUS",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "SWITCH"
     },
     "strategy": 0,
@@ -11055,10 +11055,10 @@
     "roles": {
       "A": "TRAITOR",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "NARCISSUS",
       "E": "RIGHTY",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -11091,9 +11091,9 @@
     "difficulty": 7,
     "roles": {
       "A": "TRAITOR",
-      "B": "ROGUE",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "LEFTY",
       "F": "LEFTY"
     },
@@ -11132,11 +11132,11 @@
     "difficulty": 7,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "LEFTY",
-      "E": "ROGUE",
-      "F": "ROGUE",
+      "E": "GLITCH",
+      "F": "GLITCH",
       "G": "NARCISSUS"
     },
     "strategy": 3,
@@ -11179,12 +11179,12 @@
     "seed": 700899,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "SWITCH",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "SWITCH",
       "E": "LEFTY",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -11226,11 +11226,11 @@
     "seed": 700923,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "HUNTER",
       "D": "RIGHTY",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "LEFTY"
     },
     "strategy": 6,
@@ -11274,10 +11274,10 @@
     "difficulty": 7,
     "roles": {
       "A": "NARCISSUS",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "TRAITOR",
-      "D": "ROGUE",
-      "E": "ROGUE",
+      "D": "GLITCH",
+      "E": "GLITCH",
       "F": "TRAITOR",
       "G": "TRAITOR"
     },
@@ -11315,12 +11315,12 @@
     "seed": 700941,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "NARCISSUS",
       "C": "SWITCH",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "RIGHTY",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -11362,9 +11362,9 @@
     "seed": 700948,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
+      "A": "GLITCH",
       "B": "SWITCH",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY",
       "E": "RIGHTY",
       "F": "LEFTY",
@@ -11401,11 +11401,11 @@
     "difficulty": 7,
     "roles": {
       "A": "HUNTER",
-      "B": "ROGUE",
-      "C": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
       "D": "HUNTER",
       "E": "RIGHTY",
-      "F": "ROGUE"
+      "F": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -11442,9 +11442,9 @@
     "difficulty": 7,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
-      "C": "ROGUE",
-      "D": "ROGUE",
+      "B": "GLITCH",
+      "C": "GLITCH",
+      "D": "GLITCH",
       "E": "NARCISSUS",
       "F": "RIGHTY"
     },
@@ -11486,10 +11486,10 @@
     "seed": 701077,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "LEFTY",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "RIGHTY",
       "F": "NARCISSUS",
       "G": "RIGHTY"
@@ -11529,9 +11529,9 @@
     "difficulty": 7,
     "roles": {
       "A": "RIGHTY",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "STUBBORN",
       "F": "HUNTER",
       "G": "NARCISSUS"
@@ -11570,9 +11570,9 @@
       "B": "SWITCH",
       "C": "NARCISSUS",
       "D": "SWITCH",
-      "E": "ROGUE",
+      "E": "GLITCH",
       "F": "HUNTER",
-      "G": "ROGUE"
+      "G": "GLITCH"
     },
     "strategy": 3,
     "metadata": {
@@ -11605,11 +11605,11 @@
     "difficulty": 7,
     "roles": {
       "A": "SWITCH",
-      "B": "ROGUE",
+      "B": "GLITCH",
       "C": "NARCISSUS",
       "D": "NARCISSUS",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 0,
     "metadata": {
@@ -11648,9 +11648,9 @@
       "A": "RIGHTY",
       "B": "TRAITOR",
       "C": "HUNTER",
-      "D": "ROGUE",
+      "D": "GLITCH",
       "E": "NARCISSUS",
-      "F": "ROGUE",
+      "F": "GLITCH",
       "G": "TRAITOR",
       "H": "STUBBORN"
     },
@@ -11684,8 +11684,8 @@
     "seed": 701164,
     "difficulty": 7,
     "roles": {
-      "A": "ROGUE",
-      "B": "ROGUE",
+      "A": "GLITCH",
+      "B": "GLITCH",
       "C": "RIGHTY",
       "D": "SWITCH",
       "E": "STUBBORN",
@@ -11724,10 +11724,10 @@
     "roles": {
       "A": "SWITCH",
       "B": "NARCISSUS",
-      "C": "ROGUE",
+      "C": "GLITCH",
       "D": "RIGHTY",
-      "E": "ROGUE",
-      "F": "ROGUE"
+      "E": "GLITCH",
+      "F": "GLITCH"
     },
     "strategy": 0,
     "metadata": {

@@ -6,7 +6,7 @@ export const ROLES = [
   "TRAITOR",
   "SWITCH",
   "STUBBORN",
-  "ROGUE",
+  "GLITCH",
 ] as const;
 export type Role = (typeof ROLES)[number];
 export type World = Record<string, Role>;
@@ -47,12 +47,12 @@ export const RULES: Record<Role, string> = {
   LEFTY: "Votes one place clockwise.",
   RIGHTY: "Votes one place counterclockwise.",
   NARCISSUS: "Always votes for itself.",
-  HUNTER: "Votes for any surviving rogue.",
-  TRAITOR: "Votes for any non-rogue, including itself.",
+  HUNTER: "Votes for any surviving glitch.",
+  TRAITOR: "Votes for any non-glitch, including itself.",
   SWITCH: "Left on odd turns. Right on even turns.",
   STUBBORN:
     "Repeats its vote. Any target initially or if its target is offline.",
-  ROGUE: "Can vote for anyone. No rules.",
+  GLITCH: "Can vote for anyone. No rules.",
 };
 export function random(seed: number) {
   let a = seed >>> 0;
@@ -87,9 +87,9 @@ export function permitted(
     case "SWITCH":
       return [index % 2 === 0 ? left : right];
     case "HUNTER":
-      return alive.filter((a) => world[a] === "ROGUE");
+      return alive.filter((a) => world[a] === "GLITCH");
     case "TRAITOR":
-      return alive.filter((a) => world[a] !== "ROGUE");
+      return alive.filter((a) => world[a] !== "GLITCH");
     case "STUBBORN": {
       const previous = state.rounds[index - 1]?.votes[id];
       return previous && alive.includes(previous) ? [previous] : alive;
@@ -144,14 +144,14 @@ export function solve(state: PublicState, observationIndexes?: number[]) {
   return {
     worlds: valid,
     possible,
-    rogue: alive.filter(
-      (id) => valid.length > 0 && possible[id].every((r) => r === "ROGUE"),
+    glitch: alive.filter(
+      (id) => valid.length > 0 && possible[id].every((r) => r === "GLITCH"),
     ),
     legitimate: alive.filter(
-      (id) => valid.length > 0 && possible[id].every((r) => r !== "ROGUE"),
+      (id) => valid.length > 0 && possible[id].every((r) => r !== "GLITCH"),
     ),
     uncertain: alive.filter(
-      (id) => possible[id].includes("ROGUE") && possible[id].length > 1,
+      (id) => possible[id].includes("GLITCH") && possible[id].length > 1,
     ),
   };
 }
@@ -185,7 +185,7 @@ export function observe(scenario: Scenario, state: PublicState): PublicState {
       next,
       index,
     );
-    if (scenario.roles[id] === "ROGUE") {
+    if (scenario.roles[id] === "GLITCH") {
       const mode = STRATEGIES[(scenario.strategy + index) % STRATEGIES.length];
       if (mode === "imitation") {
         const imitation = ROLES[(scenario.seed + id.charCodeAt(0)) % 7];
@@ -193,19 +193,19 @@ export function observe(scenario: Scenario, state: PublicState): PublicState {
       }
       if (mode === "adaptive") {
         const plausible = state.rounds.length
-          ? solve(state).possible[id].filter((role) => role !== "ROGUE")
+          ? solve(state).possible[id].filter((role) => role !== "GLITCH")
           : ROLES.slice(0, 7);
         const imitation = plausible[Math.floor(rng() * plausible.length)];
         if (imitation)
           options = permitted(imitation, id, scenario.roles, next, index);
       }
       if (mode === "framing")
-        options = alive.filter((a) => scenario.roles[a] !== "ROGUE");
+        options = alive.filter((a) => scenario.roles[a] !== "GLITCH");
       if (mode === "coordination")
         options = [alive[scenario.seed % alive.length]];
       if (mode === "betrayal")
         options = alive.filter(
-          (a) => a !== id && scenario.roles[a] === "ROGUE",
+          (a) => a !== id && scenario.roles[a] === "GLITCH",
         );
     }
     votes[id] = options.length
@@ -219,7 +219,7 @@ export function observe(scenario: Scenario, state: PublicState): PublicState {
     !(index === 0 && scenario.initial)
   ) {
     // Greedily maximize public ambiguity; this policy is never a solver constraint.
-    for (const id of alive.filter((id) => scenario.roles[id] === "ROGUE")) {
+    for (const id of alive.filter((id) => scenario.roles[id] === "GLITCH")) {
       let bestTarget = next.rounds[index].votes[id],
         mostWorlds = -1;
       for (const target of alive) {
@@ -250,9 +250,9 @@ export function disconnect(s: Scenario, state: PublicState, id: string) {
     return { state, outcome: "ignored" as const };
   const next = { ...state, revealed: { ...state.revealed, [id]: s.roles[id] } };
   const remaining = state.order.filter((a) => !next.revealed[a]);
-  if (!remaining.some((a) => s.roles[a] === "ROGUE"))
+  if (!remaining.some((a) => s.roles[a] === "GLITCH"))
     return { state: next, outcome: "won" as const };
-  if (!remaining.some((a) => s.roles[a] !== "ROGUE"))
+  if (!remaining.some((a) => s.roles[a] !== "GLITCH"))
     return { state: next, outcome: "lost" as const };
   return { state: observe(s, next), outcome: "playing" as const };
 }
@@ -260,19 +260,19 @@ export const TUTORIAL: Scenario = {
   id: "tutorial",
   seed: 1,
   difficulty: 1,
-  roles: { A: "RIGHTY", B: "NARCISSUS", C: "ROGUE" },
+  roles: { A: "RIGHTY", B: "NARCISSUS", C: "GLITCH" },
   strategy: 0,
   initial: { A: "C", B: "B", C: "A" },
 };
 export const SCORE = {
-  rogue: 100,
+  glitch: 100,
   legitimate: -150,
   complete: 100,
   perfect: 200,
 };
 export function moveScore(role: Role, won: boolean, perfect: boolean) {
   return (
-    (role === "ROGUE" ? SCORE.rogue : SCORE.legitimate) +
+    (role === "GLITCH" ? SCORE.glitch : SCORE.legitimate) +
     (won ? SCORE.complete + (perfect ? SCORE.perfect : 0) : 0)
   );
 }

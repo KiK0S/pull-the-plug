@@ -13,14 +13,14 @@ export function candidate(seed: number, difficulty: number): Scenario {
               : difficulty < 7
                 ? 6
                 : 6 + (seed % 3);
-  const rogueCount = difficulty < 3 ? 1 : difficulty < 6 ? 2 : 2 + (seed % 2);
+  const glitchCount = difficulty < 3 ? 1 : difficulty < 6 ? 2 : 2 + (seed % 2);
   const available: Role[] =
     difficulty === 1
       ? ["LEFTY", "RIGHTY", "NARCISSUS"]
       : difficulty < 5
         ? ["LEFTY", "RIGHTY", "NARCISSUS", "HUNTER", "TRAITOR"]
         : [...ROLES.slice(0, 7)];
-  const roles: Role[] = Array.from({ length: rogueCount }, () => "ROGUE");
+  const roles: Role[] = Array.from({ length: glitchCount }, () => "GLITCH");
   while (roles.length < n)
     roles.push(available[Math.floor(rng() * available.length)]);
   for (let i = roles.length - 1; i > 0; i--) {

@@ -86,8 +86,8 @@ export function RoundMap({
             "map-node " +
             (!round.alive.includes(p.id)
               ? "gone"
-              : revealed[p.id] === "ROGUE"
-                ? "rogue"
+              : revealed[p.id] === "GLITCH"
+                ? "glitch"
                 : "")
           }
         >

@@ -46,7 +46,7 @@ const save = (key: string, value: any) => {
 const emptyStats = () => ({
   score: 0,
   levels: 0,
-  rogues: 0,
+  glitches: 0,
   lost: 0,
   perfect: 0,
   streak: 0,
@@ -58,7 +58,7 @@ const ARCADE_PRACTICE: Scenario[] = [
     id: "practice-narcissus",
     seed: 1,
     difficulty: 1,
-    roles: { A: "NARCISSUS", B: "ROGUE" },
+    roles: { A: "NARCISSUS", B: "GLITCH" },
     strategy: 0,
     initial: { A: "A", B: "A" },
   },
@@ -66,7 +66,7 @@ const ARCADE_PRACTICE: Scenario[] = [
     id: "practice-hunters",
     seed: 1,
     difficulty: 1,
-    roles: { A: "HUNTER", B: "ROGUE", C: "HUNTER" },
+    roles: { A: "HUNTER", B: "GLITCH", C: "HUNTER" },
     strategy: 0,
     initial: { A: "B", B: "C", C: "B" },
   },
@@ -74,7 +74,7 @@ const ARCADE_PRACTICE: Scenario[] = [
 ];
 const PRACTICE_HINTS = [
   "NARCISSUS always votes for itself. Who breaks that rule?",
-  "Both HUNTERs vote for the ROGUE. Follow their votes.",
+  "Both HUNTERs vote for the GLITCH. Follow their votes.",
   "RIGHTY votes counterclockwise. NARCISSUS votes for itself. Find the exception.",
 ];
 export function App() {
@@ -321,7 +321,7 @@ export function App() {
     setLocked(true);
     const role = scenario.roles[id],
       result = disconnect(scenario, state, id),
-      lost = Object.values(result.state.revealed).some((r) => r !== "ROGUE"),
+      lost = Object.values(result.state.revealed).some((r) => r !== "GLITCH"),
       won = result.outcome === "won";
     setState(result.state);
     const toast = (message: string) =>
@@ -338,8 +338,8 @@ export function App() {
     const next = {
       ...stats,
       score: stats.score + moveScore(role, won, !lost),
-      rogues: stats.rogues + Number(role === "ROGUE"),
-      lost: stats.lost + Number(role !== "ROGUE"),
+      glitches: stats.glitches + Number(role === "GLITCH"),
+      lost: stats.lost + Number(role !== "GLITCH"),
       levels: stats.levels + Number(won),
       perfect: stats.perfect + Number(won && !lost),
       streak: lost ? 0 : won ? stats.streak + 1 : stats.streak,
@@ -359,7 +359,7 @@ export function App() {
         ? lost
           ? "Containment complete."
           : "Perfect containment."
-        : role === "ROGUE"
+        : role === "GLITCH"
           ? "Target eliminated."
           : "Legitimate agent lost. Protect these agents.",
     );
@@ -433,7 +433,7 @@ export function App() {
     round = state.rounds.at(-1)!,
     remaining = state.roster
       .filter((r, i, arr) => arr.indexOf(r) === i)
-      .sort((a, b) => (a === "ROGUE" ? -1 : b === "ROGUE" ? 1 : 0))
+      .sort((a, b) => (a === "GLITCH" ? -1 : b === "GLITCH" ? 1 : 0))
       .map((role) => ({
         role,
         count:
@@ -489,11 +489,11 @@ export function App() {
           <h2>
             Everyone has a rule.
             <br />
-            <span>Except the rogues.</span>
+            <span>Except the glitches.</span>
           </h2>
           <p>Their identities are hidden. Their votes are not.</p>
           <p className="landing-objective">
-            Find and disconnect the <strong>ROGUE</strong>. Protect legitimate
+            Find and disconnect the <strong>GLITCH</strong>. Protect legitimate
             agents.
           </p>
           <button className="start" onClick={start}>
@@ -504,9 +504,10 @@ export function App() {
             <div className="role-list">
               {ROLES.map((role) => (
                 <div className="role-row" key={role}>
+                  <Robot role={role} />
                   <strong>
                     {role}
-                    {role === "ROGUE" ? " · YOUR TARGET" : ""}
+                    {role === "GLITCH" ? " · YOUR TARGET" : ""}
                   </strong>
                   <p>{RULES[role]}</p>
                 </div>
@@ -537,7 +538,7 @@ export function App() {
               </div>
               <h1>
                 Find and disconnect the{" "}
-                <span className="target-word">ROGUE</span>.
+                <span className="target-word">GLITCH</span>.
               </h1>
             </div>
             <div className="hud-number">
@@ -582,7 +583,7 @@ export function App() {
                   <div
                     className={
                       "role-row " +
-                      (role === "ROGUE" ? "target-role " : "") +
+                      (role === "GLITCH" ? "target-role " : "") +
                       (!count ? "empty" : "")
                     }
                     key={role}
@@ -590,7 +591,7 @@ export function App() {
                     <div>
                       <strong>
                         {role}
-                        {role === "ROGUE" ? " · TARGET" : ""}
+                        {role === "GLITCH" ? " · TARGET" : ""}
                       </strong>
                       <span>×{count}</span>
                     </div>
@@ -695,8 +696,8 @@ export function App() {
                       className={
                         "agent " +
                         (revealed ? "offline " : "") +
-                        (role === "ROGUE"
-                          ? "rogue "
+                        (role === "GLITCH"
+                          ? "glitch "
                           : role
                             ? "legitimate "
                             : "")
@@ -792,7 +793,7 @@ export function App() {
           <div className="report-grid">
             {[
               ["SYSTEMS SECURED", stats.levels],
-              ["ROGUES NEUTRALIZED", stats.rogues],
+              ["GLITCHES NEUTRALIZED", stats.glitches],
               ["LEGITIMATE AGENTS LOST", stats.lost],
               ["PERFECT CONTAINMENTS", stats.perfect],
               ["BEST STREAK", stats.bestStreak],
@@ -839,7 +840,7 @@ export function App() {
                       "",
                       `⚡ ${stats.score.toLocaleString("en-US")} pts · ⏱ ${formatTime(elapsedAtFinish.current)}`,
                       "",
-                      "Everyone has a rule. Except the rogues.",
+                      "Everyone has a rule. Except the glitches.",
                       `https://kik0s.github.io/kill-switch/${mode === "daily" ? "?mode=daily" : ""}`,
                     ].join("\n"),
                   );
@@ -889,7 +890,7 @@ export function App() {
       {lastKill && (
         <div
           key={lastKill.at}
-          className={`kill-toast ${lastKill.role === "ROGUE" ? "rogue" : "innocent"}`}
+          className={`kill-toast ${lastKill.role === "GLITCH" ? "glitch" : "innocent"}`}
           role="status"
         >
           <Robot role={lastKill.role} />
