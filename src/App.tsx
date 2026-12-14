@@ -817,7 +817,7 @@ export function App() {
                       `⚡ ${stats.score.toLocaleString("en-US")} pts · ⏱ ${formatTime(elapsedAtFinish.current)}`,
                       "",
                       "Everyone has a rule. Except the glitches.",
-                      `https://kik0s.github.io/kill-switch/${mode === "daily" ? "?mode=daily" : ""}`,
+                      `https://kik0s.github.io/pull-the-plug/${mode === "daily" ? "?mode=daily" : ""}`,
                     ].join("\n"),
                   );
                   setCopied(true);
